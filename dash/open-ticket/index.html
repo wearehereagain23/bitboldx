@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>Create Ticket | User Account Dashboard - Bitboldx</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="../open-ticket/index/secured/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../open-ticket/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../open-ticket/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../open-ticket/index/secured/app-assets/vendors/noUiSlider/nouislider.min.css"
+        type="text/css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../open-ticket/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../open-ticket/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../open-ticket/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+
+    <link rel="stylesheet" type="text/css" href="../open-ticket/index/secured/app-assets/css/pages/lock.min.css">
+    <link rel="stylesheet" href="sweetalert2/dist/sweetalert2.min.css">
+    <style>
+        .btn {
+            background: #01123c !important;
+        }
+
+        .theme-bg {
+            background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%), url(../site-images/image-8.jpg) !important;
+            background-position: center center;
+            background-size: cover;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+
+        .stef-njs79snnssn p.mb-1 {
+            margin-right: 20px;
+        }
+
+        @media(min-width: 900px) {
+            .stef-jhsjksmn {}
+        }
+
+
+        [type="radio"].with-gap:checked+span::after,
+        [type="radio"]:checked+span::after {
+            background: #01123c !important;
+            border-color: #528bc9;
+        }
+    </style>
+
+
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local session
+            console.log('User logged out locally');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI with User Profile Data
+        function updateProfileUI(doc) {
+            // Boolean check for active status (true/false)
+            if (doc.active === true) {
+                hideSpinnerModal();
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("name").value = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("country").innerHTML = doc.country;
+                document.getElementById("email").value = doc.email;
+
+                // Profile image fallback
+                const profileImg = !doc.profileImage ? "../open-ticket/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler").src = profileImg;
+                document.getElementById("pmler2").src = profileImg;
+            } else {
+                // Redirect if account is disabled
+                window.location.href = "../index.html";
+            }
+        }
+
+        // 3. Main Initialization Logic
+        async function initTicketPage() {
+            showSpinnerModal();
+
+            // Check local auth session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch User Info
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+
+            // 4. Submit Ticket Logic
+            const ticketForm = document.getElementById('login-form');
+            ticketForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                showSpinnerModal();
+
+                const formData = new FormData(ticketForm);
+                const subject = formData.get('subject');
+                const message = formData.get('message');
+
+                const { data, error: insertError } = await supabase
+                    .from('email')
+                    .insert([{
+                        subject: subject,
+                        message: message,
+                        date: new Date().toLocaleString(),
+                        uuid: userUuid // Use local UUID
+                    }]);
+
+                hideSpinnerModal();
+
+                if (insertError) {
+                    console.error('Error sending ticket:', insertError.message);
+                    Swal.fire({
+                        title: 'ERROR',
+                        text: "Something went wrong. Please try again.",
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Open Ticket',
+                        text: "Your message has been sent successfully.",
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        location.reload();
+                    });
+                }
+            });
+
+            // 5. REAL-TIME DATA FLOW
+            // Listen for profile changes (like account deactivation)
+            supabase
+                .channel('ticket-page-sync')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    updateProfileUI(payload.new);
+                })
+                .subscribe();
+        }
+
+        // Run Initialization
+        initTicketPage();
+
+        // Logout Event
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+
+
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../open-ticket/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../open-ticket/index/secured/images/userlogo.png" alt="" id="pmler2"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav--> <!-- END: SideNav-->
+
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div style="background: url(../site-images/image-8.jpg) !important; background-position: center;
+             background-size: cover !important; background-repeat: no-repeat; height: 250px !important;"
+                class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s12">
+                            <h5 class="breadcrumbs-title mt-0 mb-0" style="color: #fff; text-transform: capitalize;">
+                                <span> Compose a message to create a ticket </span>
+                            </h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item"><a href="../index.html">Home</a>
+                                </li>
+                                <li class="breadcrumb-item active"><a href="#"
+                                        style="text-transform: capitalize;">Create Ticket</a>
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- plan -->
+            <div class="row">
+                <div class="col s12">
+                    <div class="container">
+
+                        <div id="lock-screen" class="row" style="height: unset;">
+                            <div class="col s12 m8 l11 z-depth-4 card-panel border-radius-6 forgot-card">
+                                <form class="login-form" id="login-form">
+                                    <div class="row">
+                                        <div class="input-field col s12 center-align mt-10">
+                                            <!-- <img class="z-depth-4 circle responsive-img" width="100"
+                                                src="app-assets/images/bitcoin-usd-bg-770x433.jpg" alt=""> -->
+                                            <span style="font-size: 48px;"
+                                                class="material-icons">confirmation_number</span>
+                                            <h5>Compose a message to create a ticket</h5>
+
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <style>
+                                        @media(max-width: 400px) {
+                                            .ghjd {
+                                                font-size: 12px !important;
+                                            }
+                                        }
+                                    </style>
+
+
+
+                                    <div class="row margin">
+
+                                        <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <i class="material-icons prefix pt-2">person</i>
+                                            <input name="name" id="name" placeholder="Name" value="" required readonly
+                                                type="text">
+
+                                            <label class="ghjd" for="name">Name</label>
+                                        </div>
+
+
+                                        <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <i class="material-icons prefix pt-2">mail</i>
+                                            <input name="email" id="email" placeholder="Email" value="" required
+                                                readonly type="email">
+
+                                            <label class="ghjd" for="name">Email Address</label>
+                                        </div>
+
+                                        <!-- <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <i class="material-icons prefix pt-2">subject</i>
+                                            <input name="subject" id="subject" value="" required type="text">
+                                          
+                                            <label class="ghjd" for="name">Subject</label>
+                                        </div> -->
+
+                                        <!-- <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <i class="material-icons prefix pt-2">description</i>
+                                           
+                                            <textarea name="message" id="message" required rows="8" cols="40"></textarea>
+                                            <label class="ghjd" for="name">Message</label>
+                                        </div> -->
+                                        <style>
+                                            .form__group {
+                                                position: relative;
+                                                padding: 15px 0 0;
+                                                margin-top: 10px;
+                                            }
+
+                                            .form__field {
+                                                font-family: inherit;
+                                                width: 100%;
+                                                border: 0;
+                                                border-bottom: 1px solid #d2d2d2;
+                                                outline: 0;
+                                                font-size: 16px;
+                                                color: #212121;
+                                                padding: 7px 0;
+                                                background: transparent;
+                                                transition: border-color 0.2s;
+                                            }
+
+                                            .form__field::placeholder {
+                                                color: transparent;
+                                            }
+
+                                            .form__field:placeholder-shown~.form__label {
+                                                font-size: 14px;
+                                                cursor: text;
+                                                top: 20px;
+                                            }
+
+                                            label,
+                                            .form__field:focus~.form__label {
+                                                position: absolute;
+                                                top: 0;
+                                                display: block;
+                                                transition: 0.2s;
+                                                font-size: 12px;
+                                                color: #9b9b9b;
+                                            }
+
+                                            .form__field:focus~.form__label {
+                                                color: #ff4081;
+                                            }
+
+                                            .form__field:focus {
+                                                padding-bottom: 6px;
+                                                border-bottom: 2px solid #ff4081;
+                                            }
+                                        </style>
+                                        <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <div class="form__group">
+                                                <i class="material-icons prefix pt-2">subject</i>
+                                                <input type="text" id="subject" name="subject" required
+                                                    class="form__field" placeholder="Your Subject" autofocus>
+                                                <label for="email" class="form__label">Subject</label>
+                                            </div>
+                                        </div>
+
+                                        <div style="" class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                            <div class="form__group">
+                                                <i class="material-icons prefix pt-2">description</i>
+                                                <textarea id="message" name="message" required class="form__field"
+                                                    placeholder="Your Message"
+                                                    style="height:70px; resize:none"></textarea>
+                                                <label for="message" class="form__label">Your Message</label>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12 m6 offset-m3">
+                                            <button type="submit" name="submit"
+                                                style="display: flex;justify-content: center; align-items: center"
+                                                class="btn waves-effect waves-light border-round gradient-45deg-purple-deep-orange col s12">
+                                                <span> Submit Ticket</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- ALERT ENDS HERE -->
+
+                                    <!-- SPINNER DIV -->
+                                    <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                                        <div class="spinner-content">
+                                            <div class="spinner"></div>
+                                            <p>Loading, please wait...</p>
+                                        </div>
+                                    </div>
+                                    <!-- SPINNER DIV -->
+
+
+
+
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-overlay"></div>
+                </div>
+            </div>
+            <!-- plan -->
+        </div>
+
+
+
+    </div>
+    <!-- END: Page Main-->
+
+
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../open-ticket/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../open-ticket/index/secured/app-assets/vendors/noUiSlider/nouislider.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../open-ticket/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../open-ticket/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../open-ticket/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../open-ticket/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../open-ticket/index/secured/app-assets/js/scripts/form-elements.min.js"></script>
+    <script src="../open-ticket/index/secured/app-assets/js/scripts/ui-alerts.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+    <script src="sweetalert2/dist/sweetalert2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+        });
+
+    </script>
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+</body>
+
+
+
+<!--   -->
+
+</html>

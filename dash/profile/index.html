@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>Account Settings |Bitboldx</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="../profile/index/secured/images/favicon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="./">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../profile/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" href="../profile/index/secured/app-assets/vendors/select2/select2.min.css" type="text/css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../profile/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../profile/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../profile/index/secured/app-assets/css/pages/page-account-settings.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../profile/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+    <link rel="stylesheet" href="sweetalert2/dist/sweetalert2.min.css">
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI with User Profile Data
+        function updateProfileUI(doc) {
+            if (doc.active === true) {
+                hideSpinnerModal();
+                // Populate Inputs
+                document.getElementById("email").value = doc.email;
+                document.getElementById("phone").value = doc.phone;
+                document.getElementById("date").value = doc.createdAt || doc.created_at;
+                document.getElementById("firstName").value = doc.firstName;
+                document.getElementById("lastName").value = doc.lastName;
+
+                // Populate Text Labels
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("weuss2").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("country").innerHTML = doc.country;
+                document.getElementById("country2").innerHTML = doc.country;
+
+                // Profile image fallback
+                const profileImg = !doc.profileImage ? "../profile/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler").src = profileImg;
+                document.getElementById("pmler2").src = profileImg;
+                document.getElementById("pmler3").src = profileImg;
+
+                localStorage.setItem("currency", doc.currency);
+            } else {
+                window.location.href = "../index.html";
+            }
+        }
+
+        // 3. Main Initialization Logic
+        async function initProfilePage() {
+            showSpinnerModal();
+
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch User Data
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+
+            // Fetch Admin BTC Address
+            const { data: addrData } = await supabase.from('address').select('*').eq('id', 2).single();
+            if (addrData) {
+                document.getElementById("btc").value = addrData.Bitcoin;
+            }
+
+            // 4. Update Profile Details (Name/Phone)
+            const userForm = document.getElementById('userfom');
+            userForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                showSpinnerModal();
+                const formData = new FormData(userForm);
+
+                const { error: updateErr } = await supabase
+                    .from('bitboldxusers')
+                    .update({
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        phone: formData.get('phone')
+                    })
+                    .eq('uuid', userUuid);
+
+                hideSpinnerModal();
+                if (updateErr) {
+                    Swal.fire('Error', updateErr.message, 'error');
+                } else {
+                    Swal.fire('Success', 'Profile updated successfully', 'success');
+                }
+            });
+
+            // 5. Image Upload Logic
+            const imageUpload = document.getElementById('imageUpload');
+            imageUpload.addEventListener('change', async (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                showSpinnerModal();
+                try {
+                    const fileExt = file.name.split('.').pop();
+                    const filePath = `profiles/${userUuid}-${Date.now()}.${fileExt}`;
+
+                    const { error: uploadErr } = await supabase.storage
+                        .from('profileimages')
+                        .upload(filePath, file);
+
+                    if (uploadErr) throw uploadErr;
+
+                    const { data: urlData } = supabase.storage.from('profileimages').getPublicUrl(filePath);
+
+                    await supabase.from('bitboldxusers')
+                        .update({ profileImage: urlData.publicUrl })
+                        .eq('uuid', userUuid);
+
+                    location.reload();
+                } catch (err) {
+                    hideSpinnerModal();
+                    Swal.fire('Upload Failed', err.message, 'error');
+                }
+            });
+
+            // 6. Change Password Logic (Fetching fresh data for comparison)
+            const passForm = document.getElementById('passch');
+            passForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                showSpinnerModal();
+
+                const formData = new FormData(passForm);
+                const oldPass = formData.get('oldPassword').trim();
+                const newPass = formData.get('newPassword').trim();
+                const confirmPass = formData.get('newPassword2').trim();
+
+                try {
+                    // Fetch the ABSOLUTE LATEST data for this user to verify password
+                    const { data: latestUser, error: fetchErr } = await supabase
+                        .from('bitboldxusers')
+                        .select('password')
+                        .eq('uuid', userUuid)
+                        .single();
+
+                    if (fetchErr || !latestUser) {
+                        throw new Error("Could not verify account. Please log in again.");
+                    }
+
+                    // Compare against the database value
+                    if (latestUser.password !== oldPass) {
+                        hideSpinnerModal();
+                        return Swal.fire('Error', 'Current password entered is incorrect.', 'error');
+                    }
+
+                    if (newPass !== confirmPass) {
+                        hideSpinnerModal();
+                        return Swal.fire('Error', 'New passwords do not match.', 'warning');
+                    }
+
+                    if (newPass.length < 4) {
+                        hideSpinnerModal();
+                        return Swal.fire('Error', 'New password is too short.', 'warning');
+                    }
+
+                    // Perform the update
+                    const { error: updateErr } = await supabase
+                        .from('bitboldxusers')
+                        .update({ password: newPass })
+                        .eq('uuid', userUuid);
+
+                    hideSpinnerModal();
+                    if (updateErr) {
+                        Swal.fire('Error', updateErr.message, 'error');
+                    } else {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: 'Password changed successfully.',
+                            icon: 'success'
+                        }).then(() => {
+                            // Clear the form fields
+                            passForm.reset();
+                            // Optional: Force reload to ensure all local variables are updated
+                            location.reload();
+                        });
+                    }
+
+                } catch (err) {
+                    hideSpinnerModal();
+                    Swal.fire('System Error', err.message, 'error');
+                }
+            });
+            // 7. Real-time Status Sync
+            supabase.channel('profile-status')
+                .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'bitboldxusers', filter: `uuid=eq.${userUuid}` },
+                    payload => updateProfileUI(payload.new))
+                .subscribe();
+        }
+
+        initProfilePage();
+
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+    </script>
+
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        id="pmler" src="../profile/index/secured/images/userlogo.png"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../profile/index/secured/images/userlogo.png" id="pmler2" alt=""
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss">loading...</p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                    loading... </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav--> <!-- END: SideNav-->
+
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div style="background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%), url(app-assets/images/bg-1.jpg) !important; background-position: center;
+        background-size: cover !important; background-repeat: no-repeat; height: 250px !important;"
+                class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s12 m6 l6">
+                            <h5 class="breadcrumbs-title mt-0 mb-0"><span>Account Settings</span></h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item"><a href="../index.html">Home</a>
+                                </li>
+
+                                <li class="breadcrumb-item active"> Account Settings
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="container">
+                    <!-- Account settings -->
+                    <section class="tabs-vertical mt-1 section">
+                        <div class="row">
+                            <div class="col l4 s12">
+
+
+                                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft">
+                                    <div class="col s3 media-image">
+                                        <img src="../profile/index/secured/images/userlogo.png" id="pmler3" alt=""
+                                            class="circle z-depth-2 responsive-img">
+                                        <!-- notice the "circle" class -->
+                                    </div>
+                                    <div class="col s9" style="color: #fff;">
+                                        <p class="m-0 subtitle font-weight-700" id="weuss2">loading...</p>
+                                        <p class="m-0 subtitle font-weight-700" style="display: flex;">
+                                            <span style="font-size: 14px;" id="country2">
+                                                loading... </span>
+                                        </p>
+                                        <p class="m-0 text-muted" style="font-size: 12px;">Bitboldx Investor</p>
+                                    </div>
+                                </div>
+
+                                <!-- tabs  -->
+                                <div class="card-panel">
+                                    <ul class="tabs">
+                                        <li class="tab">
+                                            <a href="#general">
+                                                <i class="material-icons">brightness_low</i>
+                                                <span>General</span>
+                                            </a>
+                                        </li>
+                                        <li class="tab">
+                                            <a href="#wallets">
+                                                <i class="material-icons">account_balance_wallet</i>
+                                                <span>Wallet</span>
+                                            </a>
+                                        </li>
+                                        <li class="tab">
+                                            <a href="#change-password">
+                                                <i class="material-icons">lock_open</i>
+                                                <span>Change Password</span>
+                                            </a>
+                                        </li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col l8 s12">
+                                <!-- tabs content -->
+                                <div id="general">
+                                    <div class="card-panel">
+
+
+
+                                        <!-- SPINNER DIV -->
+                                        <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                                            <div class="spinner-content">
+                                                <div class="spinner"></div>
+                                                <p>Loading, please wait...</p>
+                                            </div>
+                                        </div>
+                                        <!-- SPINNER DIV -->
+
+
+
+
+
+                                        <form class="formValidate" id="userfom">
+                                            <div class="row">
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="firstName">First Name</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input type="text" id="firstName" name="firstName" value=""
+                                                            data-error=".errorTxt1">
+                                                        <small class="errorTxt1"></small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="lastName">Last Name</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input type="text" id="lastName" name="lastName" value=""
+                                                            data-error=".errorTxt1">
+                                                        <small class="errorTxt1"></small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="name">Phone</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input id="phone" name="phone" type="text" value=""
+                                                            data-error=".errorTxt2">
+                                                        <small class="errorTxt2"></small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="imageUpload">Change Profile Image</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input id="imageUpload" name="imageUpload" type="file" value="">
+                                                        <small class="errorTxt2"></small>
+                                                    </div>
+                                                </div>
+
+                                                <hr>
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="email">Email</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input disabled id="email" name="email" type="email" value=""
+                                                            data-error=".errorTxt2">
+                                                        <small class="errorTxt2"></small>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="email">Registration Date</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input disabled id="date" type="text" name="date" value=""
+                                                            data-error=".errorTxt3">
+                                                        <small class="errorTxt3"></small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+
+                                                        <input style="color: #fff !important"
+                                                            class="btn indigo mr-1 save_btc" id="" type="submit"
+                                                            name="date" value="Update" data-error=".errorTxt3">
+                                                        <small class="errorTxt3"></small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div id="wallets">
+                                    <div class="card-panel">
+                                        <div class="">
+                                            <div class="row">
+
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <label for="btc">BTC Wallet Address</label>
+                                                        <br>
+                                                        <p></p>
+                                                        <input disabled id="btc" type="text" name="btc" value=""
+                                                            data-error=".errorTxt3">
+                                                        <small class="errorTxt3"></small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col s12 display-flex justify-content-end form-action">
+
+
+                                                    <button id="edit" type="button" onclick="myFunction()"
+                                                        class="btn btn-light-pink waves-effect waves-light">Copy
+                                                        Address</button>
+
+                                                    <script>
+                                                        function myFunction() {
+                                                            // Get the text field
+                                                            var copyText = document.getElementById("btc");
+
+                                                            // Select the text field
+                                                            copyText.select();
+                                                            copyText.setSelectionRange(0, 99999); // For mobile devices
+
+                                                            // Copy the text inside the text field
+                                                            navigator.clipboard.writeText(copyText.value);
+
+                                                            // Alert the copied text
+                                                            alert("Address Copied: " + copyText.value);
+                                                        }
+                                                    </script>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="change-password">
+                                    <div class="card-panel">
+                                        <form class="paaswordvalidate" id="passch">
+                                            <div class="row">
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <input id="oldPassword" minlength="8" name="oldPassword"
+                                                            type="password" data-error=".errorTxt4">
+                                                        <label for="oldPassword">Current Password</label>
+                                                        <small class="errorTxt4"></small>
+                                                    </div>
+                                                </div>
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <input id="newPassword" minlength="8" name="newPassword"
+                                                            type="password" data-error=".errorTxt5">
+                                                        <label for="newPassword">New Password</label>
+                                                        <small class="errorTxt5"></small>
+                                                    </div>
+                                                </div>
+                                                <div class="col s12">
+                                                    <div class="input-field">
+                                                        <input id="newPassword2" minlength="8" type="password"
+                                                            name="newPassword2" data-error=".errorTxt6">
+                                                        <label for="newPassword2">Retype new Password</label>
+                                                        <small class="errorTxt6"></small>
+                                                    </div>
+                                                </div>
+                                                <div class="col s12 display-flex justify-content-end form-action">
+
+                                                    <input style="color: #fff !important" type="submit"
+                                                        value="Update Password" class="btn indigo mr-1">
+
+                                                    <button type="reset" id="reset_btn"
+                                                        class="btn btn-light-pink waves-effect waves-light">Cancel</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section><!-- START RIGHT SIDEBAR NAV -->
+
+                    <!-- END RIGHT SIDEBAR NAV -->
+                </div>
+                <div class="content-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Page Main-->
+
+
+    <!-- BEGIN: Footer-->
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../profile/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../profile/index/secured/app-assets/vendors/select2/select2.full.min.js"></script>
+
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../profile/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../profile/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../profile/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../profile/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../profile/index/secured/app-assets/js/scripts/page-account-settings.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+
+    <script src="../profile/index/secured/app-assets/js/scripts/ui-alerts.min.js"></script>
+    <script src="../profile/index/secured/sweetalert2/dist/sweetalert2.min.js"></script>
+    <script src="../profile/index/secured/wallet-address-validator-master/wallet-address-validator.min.js"></script>
+
+
+
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+</body>
+
+
+<!--   -->
+
+</html>

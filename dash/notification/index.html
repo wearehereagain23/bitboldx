@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+<!-- BEGIN: Head-->
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>Notifications | Bitboldx</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../notification/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../notification/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" type="text/css" href="../notification/index/secured/app-assets/vendors/quill/quill.snow.css">
+    <link rel="stylesheet" type="text/css" href="../notification/index/secured/app-assets/vendors/quill/quill.snow.css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../notification/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../notification/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../notification/index/secured/app-assets/css/pages/app-sidebar.min.css">
+    <link rel="stylesheet" type="text/css" href="../notification/index/secured/app-assets/css/pages/app-email.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../notification/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local session/season
+            console.log('User logged out successfully');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Function to Render UI with User Data
+        function updateProfileUI(doc) {
+            // Boolean check for active status
+            if (doc.active === true) {
+                hideSpinnerModal();
+                document.getElementById("pmler").src = !doc.profileImage ? "../notification/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler2").src = !doc.profileImage ? "../notification/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("weuss2").innerHTML = `${doc.firstName} ${doc.lastName}!`;
+                document.getElementById("email").innerHTML = doc.email;
+                document.getElementById("country").innerHTML = `${doc.country}`;
+            } else {
+                // If account is inactive (false), boot them out
+                signOutUser();
+            }
+        }
+
+        // 3. Function to Fetch and Render Notifications
+        async function fetchNotifications(uuid) {
+            const { data, error } = await supabase
+                .from('notifications')
+                .select('*')
+                .eq('uuid', uuid)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.log('Error fetching notifications:', error.message);
+                return;
+            }
+
+            const container = document.getElementById("cvcx2");
+            container.innerHTML = ""; // Clear existing to prevent duplicates during realtime updates
+
+            if (data && data.length > 0) {
+                document.getElementById('notes').innerHTML = "All Notifications";
+            } else {
+                document.getElementById('notes').innerHTML = "No Notification Found";
+            }
+
+            data.forEach(doc => {
+                const FI = `
+                <li class="card" style="background-color: #6906e2;">
+                    <div class="icon">
+                        <img style="max-height: 50px; border-radius: 10px; object-fit: cover" src="../../bot.png" alt="avatar">
+                    </div>
+                    <div class="title" style="color: white;">${doc.title}<hr/></div>
+                    <div class="content" style="color: white;">
+                        ${doc.message}<hr/><p>${doc.date || new Date(doc.created_at).toLocaleDateString()}</p>
+                    </div>
+                </li>`;
+                container.insertAdjacentHTML('beforeend', FI);
+            });
+        }
+
+        // 4. Main Initialization
+        async function initNotificationsPage() {
+            showSpinnerModal();
+
+            // Check local auth section/session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch initial user data
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                console.error('Error fetching user profile:', error?.message);
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+            await fetchNotifications(userUuid);
+
+            // 5. REALTIME DATA FLOW
+            // Listen for profile changes (like being deactivated)
+            supabase
+                .channel('profile-updates')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    updateProfileUI(payload.new);
+                })
+                .subscribe();
+
+            // Listen for new notifications in realtime
+            supabase
+                .channel('notification-updates')
+                .on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table: 'notifications',
+                    filter: `uuid=eq.${userUuid}`
+                }, () => {
+                    fetchNotifications(userUuid); // Refresh list when a new notification arrives or one is deleted
+                })
+                .subscribe();
+        }
+
+        // Run on load
+        initNotificationsPage();
+
+        // Logout listener
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns  app-page "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../notification/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../notification/index/secured/images/userlogo.png" id="pmler2" alt=""
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav-->
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="col s12">
+                <div class="container">
+                    <!-- Sidebar Area Starts -->
+                    <div class="email-overlay"></div>
+                    <div class="sidebar-left sidebar-fixed">
+                        <div class="sidebar">
+                            <div class="sidebar-content">
+                                <div class="sidebar-header">
+                                    <div class="sidebar-details">
+                                        <h5 class="m-0 sidebar-title"><i
+                                                class="material-icons app-header-icon text-top">mail_outline</i>
+                                            Notifications
+                                        </h5>
+                                        <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft">
+                                            <div class="col s3 media-image">
+                                                <img style="max-height: 60px;" src="images/userlogo.png" alt=""
+                                                    class="circle z-depth-2 responsive-img">
+                                                <!-- notice the "circle" class -->
+                                            </div>
+                                            <div class="col s9">
+                                                <p class="m-0 subtitle font-weight-700" id="weuss2"></p>
+                                                <p class="m-0 text-muted" id="email"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="sidebar-list" class="sidebar-menu list-group position-relative">
+                                    <div class="sidebar-list-padding app-sidebar sidenav" id="email-sidenav">
+                                        <ul class="email-list display-grid">
+                                            <li class="sidebar-title">Folders</li>
+                                            <li class="active"><a href="#!" class="text-sub"><i
+                                                        class="material-icons mr-2"> mail_outline </i> Inbox</a>
+                                            </li>
+
+                                            <!-- <li class="sidebar-title">Labels</li>
+                                        <li><a href="#!" class="text-sub"><i class="purple-text material-icons small-icons mr-2">
+                                            fiber_manual_record </i> Note</a></li>
+                                        <li><a href="#!" class="text-sub"><i class="amber-text material-icons small-icons mr-2">
+                                            fiber_manual_record </i> Folder</a></li>
+                                        <li><a href="#!" class="text-sub"><i class="light-green-text material-icons small-icons mr-2">
+                                            fiber_manual_record </i> Invoice</a></li> -->
+                                        </ul>
+                                    </div>
+                                </div>
+                                <a href="#" data-target="email-sidenav" class="sidenav-trigger hide-on-large-only"><i
+                                        class="material-icons">menu</i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sidebar Area Ends -->
+
+                    <!-- SPINNER DIV -->
+                    <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                        <div class="spinner-content">
+                            <div class="spinner"></div>
+                            <p>Loading, please wait...</p>
+                        </div>
+                    </div>
+                    <!-- SPINNER DIV -->
+
+                    <!-- Content Area Starts -->
+                    <div class="app-email">
+                        <div class="content-area content-right">
+                            <div class="app-wrapper">
+
+                                <div class="card card card-default scrollspy border-radius-6 fixed-width">
+                                    <div class="card-content p-0 pb-2">
+                                        <div class="email-header">
+                                            <div class="left-icons">
+
+
+                                            </div>
+                                            <div class="list-content"></div>
+                                            <!-- <div class="email-action">
+                                                <span class="email-options"><i
+                                                        class="material-icons grey-text">more_vert</i></span>
+                                            </div> -->
+                                        </div>
+
+                                        <div class="collection email-collection">
+
+                                            <!-- EMAIL LOOP STARTS HERE -->
+                                            <div class=" collection-item">
+                                                <h6 class="center-align font-weight-500" id="notes">No Notification
+                                                    Found</h6>
+                                            </div>
+
+                                            <ul class="ulx" id="cvcx2">
+
+
+                                                </li>
+
+                                            </ul>
+
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content Area Ends -->
+
+
+
+                </div>
+                <div class="content-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Page Main-->
+
+    <!-- Theme Customizer -->
+
+    <!-- BEGIN: Footer-->
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../notification/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../notification/index/secured/app-assets/vendors/sortable/jquery-sortable-min.js"></script>
+    <script src="../notification/index/secured/app-assets/vendors/quill/quill.min.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../notification/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../notification/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../notification/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../notification/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../notification/index/secured/app-assets/js/scripts/app-email.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+
+    <script>
+        $(document).ready(function () {
+
+            $('.modal').modal();
+            // $('.modal').modal('open');
+        });
+
+    </script>
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+    <style>
+        @import url('https://pro.fontawesome.com/releases/v6.0.0-beta1/css/all.css');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+
+        .ulx {
+            width: min(100%, 60rem);
+            overflow: hidden;
+            margin-inline: auto;
+            padding-inline: clamp(1rem, 5vw, 4rem);
+            list-style: none;
+            perspective: 1000px;
+            display: grid;
+            row-gap: 0.5rem;
+        }
+
+        ul li.card {
+            position: relative;
+            padding-block: 1.5rem;
+            padding-inline: 2rem;
+            background-color: var(--bg-color);
+            background-image: linear-gradient(to right, rgb(0 0 0 / .15), transparent);
+            transform-style: preserve-3d;
+            color: var(--color);
+
+            display: grid;
+            grid-template: 'icon' 'title' 'content';
+            row-gap: 0.5rem;
+            column-gap: 2rem;
+        }
+
+        ul li.card::before,
+        ul li.card::after {
+            --side-rotate: 60deg;
+            content: "";
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            transform-origin: calc(50% - (50% * var(--ry))) 50%;
+            transform: rotateY(calc(var(--side-rotate) * var(--ry)));
+            background-color: inherit;
+            background-image: linear-gradient(calc(90deg * var(--ry)), rgb(0 0 0 / .25), rgb(0 0 0 / .5));
+        }
+
+        ul li.card::before {
+            --ry: -1;
+            right: 100%
+        }
+
+        ul li.card::after {
+            --ry: 1;
+            left: 100%
+        }
+
+        ul li.card .icon {
+            grid-area: icon;
+            display: grid;
+            place-items: center;
+        }
+
+        ul li.card .icon i {
+            font-size: 2rem;
+        }
+
+        ul li.card .title {
+            grid-area: title;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        ul li.card .content {
+            grid-area: content;
+        }
+
+        @media (min-width: 30rem) {
+            ul li.card {
+                grid-template: 'icon title' 'icon content';
+                text-align: left;
+            }
+
+            ul li.card .title {
+                text-align: left
+            }
+        }
+    </style>
+
+</body>
+
+
+<!--   -->
+
+</html>

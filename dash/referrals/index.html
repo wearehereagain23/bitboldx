@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>User Account Dashboard |Bitboldx</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="../referrals/index/secured/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../referrals/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../referrals/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../referrals/index/secured/app-assets/vendors/noUiSlider/nouislider.min.css"
+        type="text/css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../referrals/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../referrals/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../referrals/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+
+    <link rel="stylesheet" type="text/css" href="../referrals/index/secured/app-assets/css/pages/lock.min.css">
+
+    <style>
+        .btn {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+        section.box {
+            background-color: #ffffff;
+            margin: 15px 0;
+            display: inline-block;
+            width: 100%;
+            overflow: hidden;
+            -webkit-box-shadow: 0 2px 28px rgba(0, 0, 0, .1);
+            box-shadow: 0 2px 28px rgba(0, 0, 0, .1);
+        }
+
+        .referal-head {
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+            background: #01123c !important;
+        }
+
+        .referal-head h2 {
+            font-size: 30px;
+            color: #fff !important;
+        }
+
+        .referal-head p {
+            font-size: 16px;
+            color: #fff !important;
+        }
+
+        .referal-head h3,
+        .referal-head p,
+        .referal-head h2,
+        .referal-head span,
+        .referal-head h4 {
+            color: #fff !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h3 {
+            font-size: 30px !important;
+            font-weight: bold !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h4 {
+            font-size: 24px !important;
+            font-weight: bold !important;
+        }
+
+        .gradient-blue {
+            background: #01123c !important
+        }
+
+        section .content-body {
+            padding: 5px 20px 30px 20px;
+            border: 1px solid #e8e8e8;
+            border-top: 0px;
+            -webkit-transition: 800ms;
+            -moz-transition: 800ms;
+            -o-transition: 800ms;
+            transition: 800ms;
+        }
+
+        .credit-amount {
+            position: absolute;
+            right: 30px;
+            top: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card .card-header-warning .card-icon,
+        .orange-bg {
+            background: linear-gradient(60deg, #ffa726, #fb8c00);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .tty {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .mt-30 {
+            margin-top: 30px !important;
+        }
+
+        .tre thead tr {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            color: #fff !important;
+            font-size: 18px !important;
+        }
+
+
+        .tre thead tr th {
+            font-weight: bold !;
+            color: #fff !important;
+            font-size: 18px !important;
+            text-align: center;
+        }
+
+        .tre td {
+            text-align: center;
+        }
+
+        @media(max-width: 900px) {
+            .tre thead tr th {
+                font-size: 14px !important;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        @media(max-width: 455px) {
+            .ttrwe {
+                float: none !important;
+                padding: 5px !important;
+            }
+
+            .rtere>.col,
+            .hhjyuuy {
+                padding: 0px !important;
+            }
+
+
+        }
+
+
+
+        @media(max-width: 615px) {
+            .credit-amount.orange-bg.pull-right {
+                display: none !important;
+            }
+
+
+        }
+
+        .al-stef {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local auth data
+            console.log('User logged out locally');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI with User Profile & Referral Link
+        function updateProfileUI(doc) {
+            // Boolean check for active status (true/false)
+            if (doc.active === true) {
+                hideSpinnerModal();
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+
+                // Dynamic Referral Link generation
+                const referralLink = `https://bitboldx.vercel.app/?ref=${doc.firstName.toLowerCase()}${doc.lastName.toLowerCase()}`;
+                document.getElementById("reflink").value = referralLink;
+
+                document.getElementById("country").innerHTML = doc.country;
+
+                // Profile image with fallback path specific to this folder
+                const profileImg = !doc.profileImage ? "../referrals/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler").src = profileImg;
+                document.getElementById("pmler2").src = profileImg;
+
+                localStorage.setItem("currency", doc.currency);
+            } else {
+                // Redirect to home/login if account is disabled
+                window.location.href = "../index.html";
+            }
+        }
+
+        // 3. Fetch and Render Trade History
+        async function fetchTradeHistory(userUuid) {
+            const tableData = document.getElementById("tableData");
+            const empty = document.getElementById("empty");
+            const container = document.getElementById("cvcx2");
+
+            const { data, error } = await supabase
+                .from('trade')
+                .select('*')
+                .eq('uuid', userUuid)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Error fetching trade history:', error.message);
+                return;
+            }
+
+            // Clear existing rows to prevent duplicates on real-time update
+            container.innerHTML = "";
+
+            if (data && data.length > 0) {
+                empty.classList.add("hide");
+                tableData.classList.remove("hide");
+
+                data.forEach(doc => {
+                    const currency = localStorage.getItem("currency") || "";
+                    const row = `
+                    <tr>
+                        <td class="cell" data-title="ID">${doc.id}</td>
+                        <td class="cell" data-title="Date / Time">${doc.date}</td>
+                        <td class="cell" data-title="Amount">${currency}${doc.amount}</td>
+                        <td class="cell" data-title="Market">${doc.market}</td>
+                        <td class="cell" data-title="Status">${doc.status}</td>
+                    </tr>`;
+                    container.insertAdjacentHTML('beforeend', row);
+                });
+            } else {
+                empty.classList.remove("hide");
+                tableData.classList.add("hide");
+            }
+        }
+
+        // 4. Main Initialization Logic
+        async function initReferralPage() {
+            showSpinnerModal();
+
+            // Check local auth session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch User Info
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+            await fetchTradeHistory(userUuid);
+
+            // 5. REAL-TIME DATA FLOW
+            // Listen for profile changes (like account deactivation)
+            supabase
+                .channel('referral-profile-sync')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    updateProfileUI(payload.new);
+                })
+                .subscribe();
+
+            // Listen for trade changes (new trades or status updates)
+            supabase
+                .channel('trade-history-sync')
+                .on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table: 'trade',
+                    filter: `uuid=eq.${userUuid}`
+                }, () => {
+                    fetchTradeHistory(userUuid); // Refresh table
+                })
+                .subscribe();
+        }
+
+        // Run Initialization
+        initReferralPage();
+
+        // Logout Event
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../referrals/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1>
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../referrals/index/secured/images/userlogo.png" alt="" id="pmler2"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notifications/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav--> <!-- END: SideNav-->
+
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div style="background: url(../site-images/Global.jpg) !important; background-position: center;
+        background-size: cover !important; background-repeat: no-repeat; height: 250px !important;"
+                class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s10 m6 l6">
+                            <h5 class="breadcrumbs-title mt-0 mb-0"><span>Referrals</span></h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item"><a href="../index.html">Home</a>
+                                </li>
+
+                                <li class="breadcrumb-item active">Referrals
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- referral -->
+            <div class="clearfix"></div>
+
+            <style>
+                @media(min-width: 600px) {
+                    .stef-kjhjkl9ythjk {
+                        width: 85% !important;
+                    }
+                }
+            </style>
+
+            <div class="col l12 ttrwe">
+                <section class="box ">
+                    <div class="referal-head gradient-blue">
+                        <h2 class="w-text mt-0 boldy">Refer Friends & Earn Money</h2>
+                        <p class="w-text mb-0 stef-kjhjkl9ythjk" style="margin-right: 10px;">Refer a friend to join
+                            Bitboldx Platform and stand a chance of earning some percentages of every Capital he/she
+                            invests in this platform.</p>
+                        <div class="credit-amount orange-bg pull-right">
+                            <h3 class="w-text mt-0 bold">10%</h3>
+                            <h4 class="w-text mb-0">Bonus</h4>
+                        </div>
+                    </div>
+                    <div class="content-body">
+
+                        <div class="row">
+
+                            <div class="col s12 hhjyuuy">
+
+
+
+                                <div class="row">
+                                    <div class="" style="text-align: center;">
+                                        <div class="mt-30">
+                                            <h3 class="boldy tty" style="margin: 0;  font-size: 25px !important;">Share
+                                                Your Affiliate Link</h3>
+                                            <p style="margin: 0 auto;  width: 80%">Copy and share the link below with
+                                                family and friends to refer them to sign up with us and start investing.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col m8 offset-m2 s12">
+                                        <div class="affiliate-link_ mt-30">
+                                            <div class="input-group">
+                                                <input disabled type="text" id="reflink" class="form-control" value="">
+
+                                            </div>
+                                            <div class="input-field col s12">
+
+                                                <button id="clicktocopybutton"
+                                                    class="btn btn-block cyan waves-effect waves-light"
+                                                    style="font-size: 15px; background: #528bc9 !important">
+                                                    <i class="material-icons left">content_copy</i> Copy Referral Link
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+                                <div class="row" style="margin-top: 30px;">
+
+
+
+
+
+
+                                </div>
+
+
+                                <div class="col s12 m8 offset-m2">
+
+
+                                    <div class="card gradient-shadow al-stef border-radius-3"
+                                        style="background: #01123c !important;">
+                                        <div class="card-content center">
+                                            <img src="../referrals/index/secured/app-assets/images/custom-images/undraw_no_data_qbuo.svg"
+                                                alt="images" class="width-40" />
+                                            <h5 class="white-text lighten-4">Empty referrals list</h5>
+                                            <p class="white-text lighten-4">You have not referred anyone to create an
+                                                account with us. <br> When a person creates an account with your
+                                                referral link they appear here. <br> <br> To refer a person to create an
+                                                account with us copy your referral link above and share with them to
+                                                sign up with.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+                </section>
+            </div>
+
+
+            <!-- referral -->
+        </div>
+
+        <!-- SPINNER DIV -->
+        <div id="spinnerModal" class="spinner-modal" style="display: none;">
+            <div class="spinner-content">
+                <div class="spinner"></div>
+                <p>Loading, please wait...</p>
+            </div>
+        </div>
+        <!-- SPINNER DIV -->
+
+
+
+
+
+    </div>
+    <!-- END: Page Main-->
+
+
+    <!-- BEGIN: Footer-->
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../referrals/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../referrals/index/secured/app-assets/vendors/noUiSlider/nouislider.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../referrals/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../referrals/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../referrals/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../referrals/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../referrals/index/secured/app-assets/js/scripts/form-elements.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+
+
+    <script>
+
+
+        function myFunction(copyText) {
+            /* Get the text field */
+
+            copyText.removeAttribute("disabled");
+            /* Select the text field */
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+            /* Copy the text inside the text field */
+            document.execCommand("copy");
+
+            copyText.setAttribute("disabled", "true");
+            /* Alert the copied text */
+            alert("Copied Referral link: " + copyText.value);
+
+        }
+
+        // copyText.addEventListener("blur", (e) => e.target.value = inputValue);
+
+        document.querySelector('#clicktocopybutton').addEventListener("click", e => myFunction(document.getElementById("ref-link")));
+
+
+        const ref_link_value = document.getElementById("ref-link").value;
+
+        document.getElementById("ref-link").addEventListener("blur", (e) => e.target.value = ref_link_value);
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            $('.modal').modal();
+            // $('.modal').modal('open');
+        });
+
+    </script>
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+</body>
+
+
+
+<!--   -->
+
+</html>

@@ -1,0 +1,37 @@
+.marketCount-uUQcLOHR {
+    margin-left: -4px
+}
+
+.wrap-uUQcLOHR {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    min-width: 38px
+}
+
+.globeWrap-uUQcLOHR {
+    justify-content: flex-end
+}
+
+.globe-uUQcLOHR {
+    height: 28px;
+    width: 28px
+}
+
+.flagWrap-uUQcLOHR {
+    align-items: center;
+    display: flex;
+    height: 38px;
+    justify-content: center;
+    padding: 2px 9px
+}
+
+.flagWrap-uUQcLOHR.singleFlag-uUQcLOHR {
+    height: 38px;
+    padding: 0;
+    width: 38px
+}
+
+.endIcon-uUQcLOHR {
+    margin-right: 4px
+}

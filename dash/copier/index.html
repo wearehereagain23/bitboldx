@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Copy Trading | Bitboldx - User Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../copier/index/secured/images/favicon.png">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="../copier/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/vendors/data-tables/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/vendors/data-tables/extensions/responsive/css/responsive.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/vendors/data-tables/css/select.dataTables.min.css">
+
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../copier/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <link rel="stylesheet" type="text/css" href="../copier/index/secured/app-assets/css/pages/data-tables.min.css">
+
+    <link rel="stylesheet" type="text/css" href="../copier/index/secured/app-assets/css/custom/custom.css">
+    <link rel="stylesheet" href="sweetalert2/dist/sweetalert2.min.css">
+
+
+
+    <style>
+        th {
+            font-weight: 600 !important;
+            color: #01123c !important;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+
+        .ask-box {
+            padding: 20px 0 20px 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        .ask-circle {
+            float: left;
+            width: 100px;
+            height: 100px;
+            border-radius: 100%;
+            text-align: center;
+            margin-right: 25px;
+        }
+
+        .ask-circle img {
+            width: 100% !important;
+        }
+
+        .ask-info {
+            margin: 0 65px 0 85px;
+            color: #fff;
+        }
+
+        .ask-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .mb-0 {
+            margin-bottom: 0px !important;
+        }
+
+
+
+        .ask-arrow {
+            top: 0;
+            position: absolute;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            text-align: center;
+            float: right;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .ask-arrow span {
+            border-radius: 100%;
+            background: #fff;
+            display: inline-block;
+            padding: 4px;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            font-weight: normal;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+
+        .al-stef {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+
+        .referal-head {
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+        }
+
+        .referal-head h2 {
+            font-size: 30px;
+            color: #fff !important;
+        }
+
+        .referal-head p {
+            font-size: 16px;
+            color: #fff !important;
+        }
+
+        .referal-head h3,
+        .referal-head p,
+        .referal-head h2,
+        .referal-head span,
+        .referal-head h4 {
+            color: #fff !important;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+
+        .tre td {
+            /* text-align: left !important; */
+        }
+
+        .credit-amount.orange-bg.pull-right h3 {
+            font-size: 30px !important;
+            font-weight: bold !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h4 {
+            font-size: 24px !important;
+            font-weight: bold !important;
+        }
+
+        .gradient-blue {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+        section .content-body {
+            padding: 5px 20px 30px 20px;
+            border: 1px solid #e8e8e8;
+            border-top: 0px;
+            -webkit-transition: 800ms;
+            -moz-transition: 800ms;
+            -o-transition: 800ms;
+            transition: 800ms;
+        }
+
+        .credit-amount {
+            position: absolute;
+            right: 30px;
+            top: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card .card-header-warning .card-icon,
+        .orange-bg {
+            background: linear-gradient(60deg, #ffa726, #fb8c00);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .tty {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .mt-30 {
+            margin-top: 30px !important;
+        }
+
+        .tre thead tr {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            color: #fff !important;
+            font-size: 18px !important;
+        }
+
+
+        .tre thead tr th {
+            font-weight: bold !;
+            color: #fff !important;
+            font-size: 18px !important;
+            text-align: center;
+        }
+
+        .tre td {
+            text-align: center;
+        }
+
+        @media(max-width: 900px) {
+            .tre thead tr th {
+                font-size: 14px !important;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        @media(max-width: 455px) {
+            .ttrwe {
+                float: none !important;
+                padding: 5px !important;
+            }
+
+            .rtere>.col,
+            .hhjyuuy {
+                padding: 0px !important;
+            }
+
+
+        }
+
+
+
+        @media(max-width: 615px) {
+            .credit-amount.orange-bg.pull-right {
+                display: none !important;
+            }
+
+
+        }
+
+        .al-stef {
+            background: #01123c !important;
+        }
+
+        .gradient-45deg-indigo-purple,
+        footer {
+            background: #01123c !important;
+        }
+    </style>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local auth data
+            console.log('User logged out locally');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI with User Data
+        function updateProfileUI(doc) {
+            // Boolean check for active status (true/false)
+            if (doc.active === true) {
+                hideSpinnerModal();
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("country").innerHTML = doc.country;
+
+                // Setting profile images with fallback
+                const profileImg = !doc.profileImage ? "../copier/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler").src = profileImg;
+                document.getElementById("pmler2").src = profileImg;
+
+                localStorage.setItem("currency", doc.currency);
+            } else {
+                // If account is disabled (false), redirect to home
+                window.location.href = "../index.html";
+            }
+        }
+
+        // 3. Main Initialization Logic
+        async function initCopyTradingPage() {
+            showSpinnerModal();
+
+            // Check local auth session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch Initial User Info
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+
+            // 4. REAL-TIME DATA FLOW
+            // Listen for profile changes (like account deactivation)
+            supabase
+                .channel('copy-trading-user-sync')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    console.log('Real-time update received:', payload.new);
+                    updateProfileUI(payload.new);
+                })
+                .subscribe();
+        }
+
+        // Execute Initialization
+        initCopyTradingPage();
+
+        // Logout Event Listener
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../copier/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../copier/index/secured/images/userlogo.png" id="pmler2" alt=""
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav-->
+    <div id="main">
+        <div class="row">
+            <div class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s10 m6 l6">
+                            <h5 class="breadcrumbs-title mt-0 mb-0"><span>Copy Trading</span></h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item" style="color: #fff;">Home
+                                </li>
+                                <li class="breadcrumb-item active" style="color: #fff;">Copy Trading
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col s12" style="">
+                <div class="container">
+                    <div class="section section-data-tables">
+                        <div class="referal-head gradient-blue">
+                            <h2 class="w-text mt-0 boldy">Copy Experts</h2>
+                            <p class="gtyuiks" style="color: #fff !important; font-size: 16px">Earn returns from copying
+                                professional traders.
+                                <br><strong>NOTE:</strong> To commence activating the copy trader feature, ensure that
+                                your account is funded.
+                            </p>
+
+                        </div>
+                        <!-- DataTables example -->
+                        <div class="row">
+                            <style>
+                                /* body {
+  margin: 0;
+  padding: 0;
+  background-color: #121212;
+  font-family: 'Roboto', sans-serif;
+  color: white;
+} */
+
+                                @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+                                .wrapper {
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    /* font-family: Muli, sans-serif; */
+                                    font-family: "Inter", sans-serif;
+                                    /* height: 100vh; */
+                                    /* weight: auto; */
+                                    /* padding: 16px; */
+                                }
+
+                                .card {
+                                    background-color: #151823;
+                                    border-radius: 8px;
+                                    width: 500px;
+                                    padding: 16px;
+                                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+                                    text-align: center;
+                                }
+
+                                .profile {
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: space-between;
+                                    margin-bottom: 16px;
+                                }
+
+                                .avatar {
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 50%;
+                                    margin-right: 12px;
+                                }
+
+                                .profile-info {
+                                    display: flex;
+                                    align-items: center;
+                                }
+
+                                .name {
+                                    color: white;
+                                    font-weight: 600;
+                                    text-transform: capitalize;
+                                }
+
+                                .verified-icon {
+                                    font-size: 18px;
+                                    color: #2196F3;
+                                    margin-left: 4px;
+                                }
+
+                                .following-tag {
+                                    background-color: #1E88E5;
+                                    color: white;
+                                    border-radius: 12px;
+                                    padding: 2px 8px;
+                                    font-size: 12px;
+                                }
+
+                                .stats {
+                                    display: grid;
+                                    grid-template-columns: repeat(2, 1fr);
+                                    gap: 8px;
+                                    margin-bottom: 16px;
+                                }
+
+                                .stat {
+                                    background-color: rgb(27, 31, 45);
+                                    border-radius: 4px;
+                                    padding: 8px;
+                                }
+
+                                .stat-label {
+                                    font-size: 14px;
+                                    color: rgb(186, 194, 222);
+                                    font-weight: 500;
+                                    text-transform: uppercase;
+                                }
+
+                                .stat-value {
+                                    font-size: 16px;
+                                    color: white;
+                                    font-weight: 600;
+                                }
+
+                                .cancel-button {
+                                    font-family: Inter;
+                                    background-color: #E53935;
+                                    color: white;
+                                    border: none;
+                                    border-radius: 4px;
+                                    padding: 16px 16px;
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    width: 100%;
+                                    transition: background-color 0.3s;
+                                }
+
+                                .cancel-button:hover {
+                                    background-color: #D32F2F;
+                                }
+
+                                .copy-button {
+                                    font-family: Inter;
+                                    background-color: #2196F3;
+                                    color: white;
+                                    border: none;
+                                    border-radius: 4px;
+                                    padding: 16px 16px;
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    width: 100%;
+                                    transition: background-color 0.3s;
+                                }
+
+                                .copy-button:hover {
+                                    background-color: #1E88E5;
+                                }
+
+                                .blue-button {
+                                    font-family: Inter;
+                                    background-color: #2196F3;
+                                    color: white;
+                                    border: none;
+                                    border-radius: 4px;
+                                    padding: 8px 8px;
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    line-height: 1;
+                                    cursor: pointer;
+                                    width: auto;
+                                    transition: background-color 0.3s;
+                                }
+
+                                .blue-button:hover {
+                                    background-color: #1E88E5;
+                                }
+
+                                .red-button {
+                                    font-family: Inter;
+                                    background-color: #E53935;
+                                    color: white;
+                                    border: none;
+                                    border-radius: 4px;
+                                    padding: 8px 8px;
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    line-height: 1;
+                                    cursor: pointer;
+                                    width: auto;
+                                    transition: background-color 0.3s;
+                                }
+
+                                .red-button:hover {
+                                    background-color: #D32F2F;
+                                }
+                            </style>
+
+                            <!-- START OF COPY DIV -->
+
+                            <!-- SPINNER DIV -->
+                            <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                                <div class="spinner-content">
+                                    <div class="spinner"></div>
+                                    <p>Loading, please wait...</p>
+                                </div>
+                            </div>
+                            <!-- SPINNER DIV -->
+
+
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/IMG_7822.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Tiffany Aliche</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.7%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">12229</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">4</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="10">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/umaal4eqylo7a9ejh9tw.png"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Alertia Mars</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">100%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">28</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">22%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">0</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="5">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/173246392567434d3577583b5c3b1b36171c166bbcc42.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Peter St Onge</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.8%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">10878</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">2</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="11">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="images/favicon.png" alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Andy Antiles</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.8%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">2988</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">1</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="1">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/tpdctnxepmsbrmoyp6iu.jpg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">W D Gann</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.8%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">103</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">25%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">1</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="8">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/images/favicon.png" alt="Profile Image"
+                                                class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Dexmarketpro Community</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.9%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">347392</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">15%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">4</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="7">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/IMG_0287.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Elina Figueroa</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.9%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">16099</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">2</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="9">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/9F8E7EFB-9C4C-4FD3-9E01-EA8DB03E24CF.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Tyler</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">98.7%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">10943</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">2</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="2">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/IMG_7330.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Ryan Gilpin</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.9%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">15762</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">2</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="4">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/28C7D1DC-A408-4A8C-9A93-8BF7A1DDF4BE.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Crypto Sage</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">99.8%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">3688</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">3</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="6">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="wrapper">
+                                    <div class="card">
+                                        <div class="profile">
+                                            <img src="../copier/index/secured/expert-img/E497B482-EE1A-47E6-A972-2C6C716E502E.jpeg"
+                                                alt="Profile Image" class="avatar">
+                                            <div class="profile-info">
+                                                <span class="name expName">Chris Josephs</span>
+                                                <span class="material-icons verified-icon">verified</span>
+                                            </div>
+                                            <span class="following-tag">Not Following</span>
+                                        </div>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="stat-label">Win Rate</p>
+                                                <p class="stat-value winRate">98.6%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Wins</p>
+                                                <p class="stat-value">4873</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Profit Share</p>
+                                                <p class="stat-value">10%</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="stat-label">Losses</p>
+                                                <p class="stat-value">9</p>
+                                            </div>
+                                        </div>
+
+                                        <input type="hidden" name="expId" class="expId" value="3">
+
+                                        <button type="submit" name="submit" class="copy-button sub_button">
+                                            Copy Expert </button>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modal Structure -->
+                            <div id="copy_modal" class="modal" style="background: #1d2330">
+                                <div class="modal-content">
+                                    <h6 style="margin-bottom: 15px; font-weight: 600; text-transform: uppercase"
+                                        class="white-text">Copy From Expert Traders</h6>
+                                    <hr>
+                                    <div class="row">
+                                        <div class="col s12">
+
+                                            <on class="" style="color: #fff!important; font-weight: bold">For successful
+                                                copy trading, please confirm and click on the "Copy Trader" button to
+                                                replicate the trading style of Trader "<span id="modexp_name"
+                                                    style="font-weight: 600; font-style: italic">ANDREW AULTMAN</span>",
+                                                a top trader with a <span id="modwin_rate"
+                                                    style="font-weight: 600; font-style: italic">100%</span> win trading
+                                                accuracy.<p>Please ensure that your account is funded to enable this
+                                                    feature.</p>
+                                                </p>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <!-- <a href="#!" class="modal-close waves-effect waves-green btn-flat">Cancel</a> -->
+                                    <form action="#" method="POST">
+                                        <input type="hidden" name="exp_id" class="exp_id" value="3">
+                                        <input type="hidden" name="win_rate" class="win_rate" value="98.6%">
+                                        <input type="hidden" name="exp_name" class="exp_name" value="Chris Josephs">
+                                        <button name="cancel"
+                                            class="modal-close waves-effect waves-green btn-flat red-button">Cancel</button>
+                                        <button name="continue"
+                                            class="modal-close waves-effect waves-green blue-button">Continue</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- END OF COPY DIV -->
+                        </div>
+
+
+                    </div><!-- START RIGHT SIDEBAR NAV -->
+
+                </div>
+                <div class="content-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Page Main-->
+
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../copier/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../copier/index/secured/app-assets/vendors/data-tables/js/jquery.dataTables.min.js"></script>
+    <script
+        src="../copier/index/secured/app-assets/vendors/data-tables/extensions/responsive/js/dataTables.responsive.min.js"></script>
+    <script src="../copier/index/secured/app-assets/vendors/data-tables/js/dataTables.select.min.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../copier/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../copier/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../copier/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../copier/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../copier/index/secured/app-assets/js/scripts/data-tables.min.js"></script>
+    <script src="sweetalert2/dist/sweetalert2.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+    <script>
+        $(document).ready(function () {
+            $('#table_id').DataTable();
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            $('.modal').modal();
+            // $('.modal').modal('open');
+        });
+
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            // When a "copy-button" is clicked
+            $('.copy-button').on('click', function () {
+                // Get the parent card's details
+                const parentCard = $(this).closest('.card');
+
+                // Get values from the card
+                const expName = parentCard.find('.expName').html();
+                const winRate = parentCard.find('.winRate').html();
+                const expId = parentCard.find('.expId').val();
+
+                // Populate the modal with the values
+                $('#modexp_name').html(expName);
+                $('#modwin_rate').html(winRate);
+                $('#copy_modal').find('input[name="exp_id"]').val(expId);
+
+                // Open the modal
+                $('#copy_modal').modal('open'); // Assuming you're using a modal library like Materialize CSS
+            });
+
+            // When the "continue" button is clicked
+            $('#copy_modal').on('click', 'button[name="continue"]', function (e) {
+                e.preventDefault(); // Prevent the default form submission
+
+                // Get the data to be submitted
+                const expId = $('#copy_modal').find('input[name="exp_id"]').val();
+                const winRate = $('#copy_modal').find('input[name="win_rate"]').val();
+                const expName = $('#copy_modal').find('input[name="exp_name"]').val();
+
+                // AJAX request to submit the data
+                $.ajax({
+                    url: 'inc/process_../copier/index.html',
+                    type: 'POST',
+                    data: {
+                        exp_id: expId,
+                        win_rate: winRate,
+                        exp_name: expName
+                    },
+                    beforeSend: function () {
+                        // Code to execute before sending the request
+                        $('.copy-button').prop('disabled', true);
+                    },
+                    success: function (response) {
+                        // Handle success response
+                        if (response == "You are now copying this expert trader") {
+                            Swal.fire(
+                                'Success',
+                                response,
+                                'success'
+                            )
+                        } else {
+                            Swal.fire(
+                                'Error',
+                                response,
+                                'error'
+                            )
+                        }
+                        // Optionally, you could close the modal here
+                        $('#copy_modal').modal('close');
+                        $('.copy-button').prop('disabled', false);
+                        function myFunction() {
+                            location.reload();
+                        }
+                        setTimeout(myFunction, 1600);
+
+                    },
+                    error: function (xhr, status, error) {
+                        // Handle error response
+                        console.error(error);
+                    }
+                });
+            });
+
+            // When the "cancel" button is clicked
+            $('#copy_modal').on('click', 'button[name="cancel"]', function (e) {
+                e.preventDefault(); // Prevent any default action
+                $('#copy_modal').modal('close'); // Close the modal
+            });
+
+
+            // for cancel button to unfollow a trader
+            // When a "cancel-button" is clicked
+            $('.cancel-button').on('click', function () {
+                // Get the parent card's details
+                const parentCard = $(this).closest('.card');
+
+                // Get values from the card
+                const expName = parentCard.find('.expName').html();
+                const winRate = parentCard.find('.winRate').html();
+                const expId = parentCard.find('.expId').val();
+
+                // AJAX request to submit the data
+                $.ajax({
+                    url: 'inc/process_un../copier/index.html',
+                    type: 'POST',
+                    data: {
+                        exp_id: expId,
+                    },
+                    beforeSend: function () {
+                        // Code to execute before sending the request
+                        $('.cancel-button').prop('disabled', true);
+                    },
+                    success: function (response) {
+                        // Handle success response
+                        // console.log(response);
+                        if (response == "Copying cancelled successfully") {
+                            Swal.fire(
+                                'Success',
+                                response,
+                                'success'
+                            )
+                        } else {
+                            Swal.fire(
+                                'Error',
+                                response,
+                                'error'
+                            )
+                        }
+                        function myFunction() {
+                            location.reload();
+                        }
+                        setTimeout(myFunction, 1600);
+                        $('.cancel-button').prop('disabled', false);
+                    },
+                    error: function (xhr, status, error) {
+                        // Handle error response
+                        console.error(error);
+                    }
+                });
+
+            });
+        });
+    </script>
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</body>
+
+
+<!--   -->
+
+</html>

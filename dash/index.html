@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>User Account Dasboard | Bitboldx</title>
+
+
+    <link rel="shortcut icon" type="image/x-icon" href="./index/secured/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+    <!-- levocss -->
+    <link rel="stylesheet" href="./index/secured/app-assets/css/levocss.css">
+
+
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/vendors/animate-css/animate.css">
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/vendors/chartist-js/chartist.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="./index/secured/app-assets/vendors/chartist-js/chartist-plugin-tooltip.css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="./index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="./index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/css/pages/dashboard-modern.css">
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/css/pages/intro.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="./index/secured/app-assets/css/custom/custom.css">
+
+
+
+
+    <!-- my custom css -->
+    <link rel="stylesheet" href="./index/secured/app-assets/css/custom.css">
+    <!-- END: Custom CSS-->
+
+
+    <style>
+        .index-yyu {
+            background-image: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%), url(app-assets/images/bg-1.jpg) !important;
+            background-position: center;
+            background-size: cover !important;
+            background-repeat: no-repeat;
+            height: 450px !important;
+        }
+
+
+        #main {
+            padding-top: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+
+        .ask-box {
+            padding: 20px 0 20px 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        .ask-circle {
+            float: left;
+            width: 100px;
+            height: 100px;
+            border-radius: 100%;
+            text-align: center;
+            margin-right: 25px;
+        }
+
+        .ask-circle img {
+            width: 100% !important;
+        }
+
+        .ask-info {
+            margin: 0 65px 0 85px;
+            color: #fff;
+        }
+
+        .ask-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .mb-0 {
+            margin-bottom: 0px !important;
+        }
+
+
+
+        .ask-arrow {
+            top: 0;
+            position: absolute;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            text-align: center;
+            float: right;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .ask-arrow span {
+            border-radius: 100%;
+            background: #fff;
+            display: inline-block;
+            padding: 4px;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            font-weight: normal;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+
+        .al-stef {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+        #card-stats p {
+            font-size: 1.1rem !important;
+        }
+
+        #card-stats h5.mb-0 {
+            color: #fff !important;
+            font-size: 1.7rem !important;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+
+        @media(max-width: 500px) {
+            .ask-box {
+                display: none !important;
+            }
+        }
+
+        .avatar-status {
+            width: 35px !important;
+            margin-top: 5px !important;
+        }
+
+        #card-stats p {
+            font-size: 1rem !important;
+        }
+
+        .toast-container,
+        div.toast {
+            height: 1px !important;
+            overflow: hidden !important;
+            position: static !important;
+            display: none !important;
+        }
+    </style>
+
+
+    <link rel="stylesheet" href="../../stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        // Helper: Format numbers with commas
+        function formatCurrency(amount, locale = 'en-US') {
+            return new Intl.NumberFormat(locale).format(amount);
+        }
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local auth data
+            console.log('User logged out locally');
+            window.location.href = "../index.html";
+        }
+
+        // 2. Update UI with User Data
+        function updateDashboardUI(doc) {
+            // Checking if user is active (Boolean check)
+            if (doc.active === false) {
+                hideSpinnerModal();
+                Swal.fire({
+                    title: 'YOUR ACCOUNT IS CURRENTLY INACTIVE',
+                    text: "Please contact our customer-service for your account re-activation",
+                    icon: 'warning',
+                    showCancelButton: false,
+                    confirmButtonText: 'OK!'
+                }).then(() => {
+                    signOutUser();
+                });
+                return;
+            }
+
+            hideSpinnerModal();
+
+            // Images (Handling nulls with default)
+            const profileImg = doc.profileImage || "./index/secured/images/userlogo.png";
+            document.getElementById("pmler").src = profileImg;
+            document.getElementById("pmler2").src = profileImg;
+            document.getElementById("pmler3").src = profileImg;
+
+            // Text & Data
+            document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+            document.getElementById("weuss2").innerHTML = `Welcome ${doc.firstName} ${doc.lastName}!`;
+            document.getElementById("country").innerHTML = doc.country;
+
+            // Financials
+            document.getElementById("xxpol").innerHTML = `${doc.currency}${formatCurrency(doc.accountBalance)}`;
+            document.getElementById("totaldeposit").innerHTML = `${doc.currency}${formatCurrency(doc.totaldeposit)}`;
+            document.getElementById("totalwithdraw").innerHTML = `${doc.currency}${formatCurrency(doc.totalwithdraw)}`;
+            document.getElementById("pendingwithdraw").innerHTML = `${doc.currency}${formatCurrency(doc.pendingwithdraw)}`;
+            document.getElementById("pendingdeposit").innerHTML = `${doc.currency}${formatCurrency(doc.pendingdeposit)}`;
+
+            // Statuses
+            document.getElementById("accountlevel").innerHTML = doc.accountlevel;
+            document.getElementById("active").innerHTML = doc.active ? "Active" : "Inactive";
+            document.getElementById("withdrawStatus").innerHTML = doc.withdrawStatus ? "Active" : "Inactive";
+            document.getElementById("tradeStatus").innerHTML = doc.tradeStatus ? "Active" : "Inactive";
+
+            // Progress Bar
+            document.getElementById("pp").value = doc.progress;
+            document.getElementById("pp2").innerHTML = `${doc.progress}%`;
+        }
+
+        // 3. Initialize Dashboard & Realtime Subscription
+        async function initDashboard() {
+            showSpinnerModal();
+
+            // Check local auth section/session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch initial data
+            const { data, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !data) {
+                console.error('Error fetching data:', error?.message);
+                signOutUser();
+                return;
+            }
+
+            updateDashboardUI(data);
+
+            // 4. REALTIME DATA FLOW
+            // Listen for changes to this specific user in the database
+            supabase
+                .channel('any')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    console.log('Realtime update received:', payload.new);
+                    updateDashboardUI(payload.new);
+                })
+                .subscribe();
+        }
+
+        // Execute Initialization
+        initDashboard();
+
+        // Sign out listener
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        id="pmler" src="./index/secured/images/userlogo.png" alt="avatar"
+                                        loading="eager|lazy"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img loading="lazy"
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="./logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="./logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="./index/secured/images/userlogo.png" id="pmler2" alt="" loading="eager|lazy"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss">loading...</p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                    loading... </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="./copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="./market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Deposit History</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="./my-tickets/"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav-->
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div class="content-wrapper-before gradient-45deg-indigo-purple index-yyu"></div>
+            <div class="col s12">
+                <div class="container">
+                    <div class="section">
+                        <!-- Current balance & total transactions cards-->
+
+
+                        <!-- header -->
+                        <div class="row">
+                            <div class="col s12">
+                                <div class="card-panel white center-align">
+                                    <h5 class="new-co center-align fwb"
+                                        style="text-transform: uppercase; font-weight: bold"> ACCOUNT Dashboard</h5>
+
+                                    <img loading="eager|lazy" style="border-radius: 50%;"
+                                        src="./index/secured/images/userlogo.png" id="pmler3" alt=""
+                                        style="display: inline !important;" width="100" height="100">
+                                    <h4 class="new-co fwb" style="font-weight: bold; font-size: 20px" id="weuss2">
+                                        loading...</h4>
+
+
+                                    <div class="ask-box active">
+                                        <div class="ask-circle">
+                                            <img loading="lazy" src="./index/secured/app-assets/images/forex.svg"
+                                                style="object-fit: cover; height: 100%" alt="">
+                                        </div>
+                                        <div class="ask-info">
+                                            <h3 class="w-text bold">It's time to Take Control of Your Investment!</h3>
+                                            <p class="g2-text mb-0">Invest how you want, with maximum profits. To
+                                                help maximise your return, you can wrap your account in an ISA, which
+                                                allows you to invest up to $20,000 a year tax-free.</p>
+                                        </div>
+                                        <div class="ask-arrow">
+                                            <a href="new-investment/index.html"><span
+                                                    class="fa fa-angle-right"></span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SPINNER DIV -->
+                        <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                            <div class="spinner-content">
+                                <div class="spinner"></div>
+                                <p>Loading, please wait...</p>
+                            </div>
+                        </div>
+                        <!-- SPINNER DIV -->
+
+                        <!-- balances -->
+
+                        <div class="row">
+                            <div class="col s12">
+                                <!-- TradingView Widget BEGIN -->
+                                <div class="tradingview-widget-container">
+                                    <div class="tradingview-widget-container__widget"></div>
+
+                                    <script type="text/javascript"
+                                        src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js"
+                                        async>
+                                            {
+                                                "symbols": [{
+                                                    "proName": "FOREXCOM:SPXUSD",
+                                                    "title": "S&P 500"
+                                                },
+                                                {
+                                                    "proName": "FOREXCOM:NSXUSD",
+                                                    "title": "Nasdaq 100"
+                                                },
+                                                {
+                                                    "proName": "FX_IDC:EURUSD",
+                                                    "title": "EUR/USD"
+                                                },
+                                                {
+                                                    "proName": "BITSTAMP:BTCUSD",
+                                                    "title": "BTC/USD"
+                                                },
+                                                {
+                                                    "proName": "BITSTAMP:ETHUSD",
+                                                    "title": "ETH/USD"
+                                                }
+                                                ],
+                                                    "colorTheme": "light",
+                                                        "isTransparent": false,
+                                                            "locale": "en"
+                                            }
+                                        </script>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="col s12">
+
+                                <div id="card-stats" style="padding-top: 0px !important;">
+                                    <div class="row mt-1">
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card  gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i
+                                                            class="material-icons background-round mt-5">account_balance_wallet</i>
+                                                        <p>ACCOUNT BALANCE</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0" id="xxpol">
+                                                            loading...
+                                                        </h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">attach_money</i>
+                                                        <p>TOTAL DEPOSIT</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="totaldeposit">
+                                                            loading...</h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">show_chart</i>
+                                                        <p>PENDING DEPOSIT</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="pendingdeposit">
+                                                            loading...</h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">attach_money</i>
+                                                        <p>TOTAL WITHDRAWAL</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="totalwithdraw">
+                                                            loading...</h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">attach_money</i>
+                                                        <p>PENDING WITHDRAWALS</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="pendingwithdraw">
+                                                            loading...</h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">person</i>
+                                                        <p>ACCOUNT LEVEL</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="accountlevel">
+                                                            loading...</h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">speed</i>
+                                                        <p>ACCOUNT STATUS</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0" id="active">
+
+                                                        </h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i class="material-icons background-round mt-5">bar_chart</i>
+                                                        <p>TRADE STATUS</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="tradeStatus">
+                                                        </h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s7 m7">
+                                                        <i
+                                                            class="material-icons background-round mt-5">transfer_within_a_station</i>
+                                                        <p>WITHDRAWAL STATUS</p>
+                                                    </div>
+                                                    <div style="margin-left: -50px!important;"
+                                                        class="col s5 m5 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <h5 style="font-size: 16px!important;" class="mb-0"
+                                                            id="withdrawStatus">
+                                                        </h5>
+                                                        <p></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- COLOR FOR GREEN(POSITIVE) BACKGROUND    gradient-45deg-green-teal  -->
+
+                                        <div class="col s12 m6">
+                                            <div style="background-color: #60101b; border-radius: 5px;"
+                                                class="card gradient-shadow min-height-100 white-text">
+                                                <div class="padding-4">
+                                                    <div class="col s12 m12">
+                                                        <i
+                                                            class="material-icons background-round mt-5">hourglass_bottom</i>
+                                                        <p>TRADE PROGRESS: <b id="pp2">0%</b></p>
+                                                    </div>
+                                                    <div style="" class="col s12 m12 right-align">
+                                                        <p class="no-margin"></p>
+                                                        <progress id="pp" style="width: 100%" value="0" max="100">
+                                                            <p></p>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!--/ Current balance & total transactions cards-->
+
+                        <div class="row">
+                            <div class="col s12">
+                                <!-- TradingView Widget BEGIN -->
+                                <div class="tradingview-widget-container">
+                                    <div id="tradingview_19631"></div>
+                                    <div class="tradingview-widget-copyright"></div>
+                                    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+                                    <script type="text/javascript">
+                                        new TradingView.widget(
+                                            {
+                                                "width": "auto",
+                                                "height": 498,
+                                                "symbol": "COINBASE:BTCUSD",
+                                                "interval": "D",
+                                                "timezone": "Etc/UTC",
+                                                "theme": "Dark",
+                                                "style": "0",
+                                                "locale": "en",
+                                                "toolbar_bg": "#f1f3f6",
+                                                "enable_publishing": false,
+                                                "allow_symbol_change": true,
+                                                "hotlist": true,
+                                                "container_id": "tradingview_19631"
+                                            }
+                                        );
+                                    </script>
+                                </div>
+                                <!-- TradingView Widget END -->
+                            </div>
+                        </div>
+
+                        <!-- User statistics & appointment cards-->
+                        <div class="row">
+
+                            <div class="col s12 l7">
+                                <!-- User Statistics -->
+                                <div class="card user-statistics-card animate fadeLeft"
+                                    style="box-shadow: unset !important;">
+                                    <div class="card-content" style="padding: 0px !important;">
+                                        <div class="solution__img mb-lg-0">
+
+                                            <!-- TradingView Widget BEGIN -->
+                                            <div class="tradingview-widget-container">
+                                                <div id="tradingview_d6ff1"></div>
+                                                <div style="display: none;" class="tradingview-widget-copyright"><a
+                                                        href="https://www.tradingview.com/symbols/EURUSD/?exchange=FX"
+                                                        rel="noopener" target="_blank"><span
+                                                            class="blue-text">USD</span></a> by TradingView</div>
+                                                <script type="text/javascript"
+                                                    src="https://s3.tradingview.com/tv.js"></script>
+                                                <script type="text/javascript">
+                                                    new TradingView.MediumWidget(
+                                                        {
+                                                            "symbols": [
+                                                                [
+                                                                    "Bitcoin",
+                                                                    "COINBASE:BTCUSD|1M"
+                                                                ],
+                                                                [
+                                                                    "USD",
+                                                                    "FX:EURUSD|12M"
+                                                                ],
+                                                                [
+                                                                    "Apple",
+                                                                    "NASDAQ:AAPL|12M"
+                                                                ]
+                                                            ],
+                                                            "chartOnly": false,
+                                                            "width": "100%",
+                                                            "height": 460,
+                                                            "locale": "en",
+                                                            "colorTheme": "light",
+                                                            "gridLineColor": "rgba(240, 243, 250, 0)",
+                                                            "fontColor": "#787B86",
+                                                            "isTransparent": false,
+                                                            "autosize": false,
+                                                            "showFloatingTooltip": true,
+                                                            "showVolume": false,
+                                                            "scalePosition": "no",
+                                                            "scaleMode": "Normal",
+                                                            "fontFamily": "Trebuchet MS, sans-serif",
+                                                            "noTimeScale": false,
+                                                            "chartType": "area",
+                                                            "lineColor": "#2962FF",
+                                                            "bottomColor": "rgba(41, 98, 255, 0)",
+                                                            "topColor": "rgba(41, 98, 255, 0.3)",
+                                                            "container_id": "tradingview_d6ff1"
+                                                        }
+                                                    );
+                                                </script>
+                                            </div>
+                                            <!-- TradingView Widget END -->
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 l5">
+                                <!-- Recent Buyers -->
+                                <div class="card recent-buyers-card animate fadeUp"
+                                    style="box-shadow: unset !important;">
+                                    <div class="card-content" style="padding: 0px !important">
+                                        <div class="mx-auto">
+                                            <div
+                                                style="height:433px; background-color: #FFFFFF; overflow:hidden; box-sizing: border-box; border-radius: 4px; text-align: right; line-height:14px; font-size: 12px; font-feature-settings: normal; text-size-adjust: 100%;  padding: 0px; margin: 0px; width: 100%;">
+                                                <!-- TradingView Widget BEGIN -->
+                                                <div class="tradingview-widget-container">
+                                                    <div class="tradingview-widget-container__widget"></div>
+                                                    <div class="tradingview-widget-copyright"><a
+                                                            href="https://www.tradingview.com/markets/cryptocurrencies/prices-all/"
+                                                            rel="noopener" target="_blank"><span
+                                                                class="blue-text">Cryptocurrency Markets</span></a> by
+                                                        TradingView</div>
+                                                    <script type="text/javascript"
+                                                        src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js"
+                                                        async>
+                                                            {
+                                                                "width": "100%",
+                                                                    "height": "490",
+                                                                        "defaultColumn": "overview",
+                                                                            "screener_type": "crypto_mkt",
+                                                                                "displayCurrency": "USD",
+                                                                                    "colorTheme": "light",
+                                                                                        "locale": "en"
+                                                            }
+                                                        </script>
+                                                </div>
+                                                <!-- TradingView Widget END -->
+                                                <div
+                                                    style="color: #FFFFFF; line-height: 14px; font-weight: 400; font-size: 11px; box-sizing: border-box; padding: 2px 6px; width: 100%; font-family: Verdana, Tahoma, Arial, sans-serif;">
+                                                </div>
+                                            </div><br>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col s12" style=" margin-top: 20px">
+                                <!-- TradingView Widget BEGIN -->
+                                <!-- <div class="tradingview-widget-container" style="width: 100% !important">
+                                    <div class="tradingview-widget-container__widget"></div>
+
+                                    <script type="text/javascript"
+                                        src="//s3.tradingview.com/external-embedding/embed-widget-screener.js"
+                                        async>
+                                    {
+                                        "width": "100%",
+                                        "height": "450",
+                                        "defaultColumn": "overview",
+                                        "screener_type": "crypto_mkt",
+                                        "displayCurrency": "GBP",
+                                        "colorTheme": "light",
+                                        "locale": "en"
+                                    }
+                                    </script>
+                                </div> -->
+                                <!-- TradingView Widget END -->
+                            </div>
+
+
+                            <div class="col s12">
+                                <div class="card animate fadeRight" style="box-shadow: unset !important;">
+                                    <div class="card-content" style="padding: 0px !important;">
+                                        <script src="https://cointelegraph.com/news-widget" data-ct-widget-limit="10"
+                                            data-ct-widget-theme="light" data-ct-widget-size="medium"
+                                            data-ct-widget-images="true" data-ct-widget-language="en"></script>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--/ Current balance & appointment cards-->
+
+
+
+
+
+
+
+
+
+                    <!-- ================ End footer Area ================= -->
+
+                    <style>
+                        .bottom-ticker {
+                            height: 40px;
+                            padding-bottom: 0 !important;
+                            position: fixed !important;
+                            bottom: 0 !important;
+                            left: 0 !important;
+                            width: 100% !important;
+                            width: 100%;
+                            background-color: #FFFFFF;
+                            overflow: hidden;
+                            box-sizing: border-box;
+                            border-radius: 4px;
+                            text-align: right;
+                            line-height: 14px;
+                            block-size: 42px;
+                            font-size: 12px;
+                            box-sizing: content-box;
+                            font-feature-settings: normal;
+                            text-size-adjust: 100%;
+                            padding: 0px;
+                            margin: 0px;
+                            z-index: 9999;
+                        }
+                    </style>
+
+                    <!--<div class="bottom-ticker">-->
+                    <!--    <div>-->
+                    <!--        <div style="height:40px; padding:0px; margin:0px; width: 100%;"><iframe-->
+                    <!--                src="https://widget.coinlib.io/widget?type=horizontal_v2&theme=light&pref_coin_id=1505&invert_hover="-->
+                    <!--                width="100%" height="36px" scrolling="auto" marginwidth="0" marginheight="0"-->
+                    <!--                frameborder="0" border="0" style="border:0;margin:0;padding:0;"></iframe></div>-->
+                    <!--    </div>-->
+                    <!--</div>-->
+
+
+
+                    <div class="content-overlay"></div>
+                </div>
+            </div>
+        </div>
+        <!-- END: Page Main-->
+
+        <!-- Theme Customizer -->
+
+
+        <!--/ Theme Customizer -->
+
+
+        <!-- BEGIN: Footer-->
+
+        <footer style="background: #01123c !important;"
+            class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+            <div class="footer-copyright">
+                <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                            target="_blank">Bitboldx</a> All rights reserved.</span></div>
+            </div>
+        </footer>
+
+
+        <!-- Start of LiveChat (www.livechat.com) code -->
+        <script>
+            window.__lc = window.__lc || {};
+            window.__lc.license = 19220715;
+            window.__lc.integration_name = "manual_onboarding";
+            window.__lc.product_name = "livechat";
+            ; (function (n, t, c) { function i(n) { return e._h ? e._h.apply(null, n) : e._q.push(n) } var e = { _q: [], _h: null, _v: "2.0", on: function () { i(["on", c.call(arguments)]) }, once: function () { i(["once", c.call(arguments)]) }, off: function () { i(["off", c.call(arguments)]) }, get: function () { if (!e._h) throw new Error("[LiveChatWidget] You can't use getters before load."); return i(["get", c.call(arguments)]) }, call: function () { i(["call", c.call(arguments)]) }, init: function () { var n = t.createElement("script"); n.async = !0, n.type = "text/javascript", n.src = "https://cdn.livechatinc.com/tracking.js", t.head.appendChild(n) } }; !n.__lc.asyncInit && e.init(), n.LiveChatWidget = n.LiveChatWidget || e }(window, document, [].slice))
+        </script>
+        <noscript><a href="https://www.livechat.com/chat-with/19220715/" rel="nofollow">Chat with us</a>, powered by <a
+                href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
+        <!-- End of LiveChat code -->
+        <!-- END: Footer-->
+        <!-- BEGIN VENDOR JS-->
+        <script src="./index/secured/app-assets/js/vendors.min.js"></script>
+
+        <script src="./index/secured/app-assets/js/plugins.min.js"></script>
+        <script src="./index/secured/app-assets/js/search.min.js"></script>
+        <script src="./index/secured/app-assets/js/custom/custom-script.min.js"></script>
+        <script src="./index/secured/app-assets/js/scripts/customizer.min.js"></script>
+        <!-- END THEME  JS-->
+        <!-- BEGIN PAGE LEVEL JS-->
+        <script src="./index/secured/app-assets/js/scripts/dashboard-modern.js"></script>
+        <!-- <script src="./app-assets/js/scripts/intro.min.js"></script> -->
+        <!-- END PAGE LEVEL JS-->
+
+        <script>
+            $(document).ready(function () {
+
+                $('.modal').modal();
+                // $('.modal').modal('open');
+            });
+
+        </script>
+
+        <!-- SPINNER CSS -->
+        <style>
+            .spinner-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.938);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            }
+
+            .spinner-content {
+                text-align: center;
+                color: white;
+            }
+
+            .spinner {
+                border: 6px solid #f3f3f3;
+                border-top: 6px solid #ffffff;
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 10px;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+
+
+</body>
+
+
+</html>

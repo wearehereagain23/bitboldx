@@ -1,0 +1,116 @@
+.container-qm7Rg5MB {
+    align-items: center;
+    border-bottom: 1px solid #ebebeb;
+    border-color: #ebebeb currentcolor;
+    border-top: 1px solid #ebebeb;
+    cursor: default;
+    display: flex;
+    flex-shrink: 0;
+    position: relative
+}
+
+html.theme-dark .container-qm7Rg5MB {
+    border-color: #4a4a4a
+}
+
+.container-qm7Rg5MB.mobile-qm7Rg5MB {
+    background-color: #f2f2f2;
+    border: none;
+    border-radius: 40px;
+    margin: 4px 20px 8px
+}
+
+html.theme-dark .container-qm7Rg5MB.mobile-qm7Rg5MB {
+    background-color: #2e2e2e
+}
+
+.inputContainer-qm7Rg5MB {
+    height: 24px;
+    padding: 8px 16px 8px 47px;
+    width: 100%
+}
+
+.inputContainer-qm7Rg5MB.mobile-qm7Rg5MB {
+    padding-left: 40px
+}
+
+.inputContainer-qm7Rg5MB.withCancel-qm7Rg5MB {
+    padding-right: 70px
+}
+
+.input-qm7Rg5MB {
+    background-color: initial;
+    border: none;
+    color: #0f0f0f;
+    font-size: 16px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%
+}
+
+html.theme-dark .input-qm7Rg5MB {
+    color: #a8a8a8
+}
+
+.input-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #0f0f0f
+}
+
+html.theme-dark .input-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #dbdbdb
+}
+
+.input-qm7Rg5MB.mobile-qm7Rg5MB::placeholder {
+    color: #707070;
+    font-weight: 400
+}
+
+html.theme-dark .input-qm7Rg5MB.mobile-qm7Rg5MB::placeholder {
+    color: #8c8c8c
+}
+
+.input-qm7Rg5MB::placeholder {
+    color: #a8a8a8;
+    font-weight: 400
+}
+
+html.theme-dark .input-qm7Rg5MB::placeholder {
+    color: #4a4a4a
+}
+
+.icon-qm7Rg5MB {
+    color: #a8a8a8;
+    height: 28px;
+    left: 15px;
+    pointer-events: none;
+    position: absolute;
+    top: calc(50% - 14px)
+}
+
+.icon-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #707070;
+    left: 8px
+}
+
+html.theme-dark .icon-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #8c8c8c
+}
+
+.cancel-qm7Rg5MB {
+    color: #707070;
+    position: absolute;
+    right: 20px
+}
+
+html.theme-dark .cancel-qm7Rg5MB {
+    color: #8c8c8c
+}
+
+.cancel-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #707070
+}
+
+html.theme-dark .cancel-qm7Rg5MB.mobile-qm7Rg5MB {
+    color: #8c8c8c
+}

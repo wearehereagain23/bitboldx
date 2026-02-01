@@ -1,0 +1,62 @@
+.wrapper-K4u4Ng3Z {
+    width: 220px
+}
+
+.title-K4u4Ng3Z {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px
+}
+
+html.theme-dark .title-K4u4Ng3Z {
+    color: #fff
+}
+
+.additionalButton-K4u4Ng3Z {
+    --ui-lib-light-button-color-content: #fff
+}
+
+@media (any-hover:hover) {
+    .additionalButton-K4u4Ng3Z:hover {
+        --ui-lib-light-button-color-bg: #f2f2f2;
+        --ui-lib-light-button-color-border: #f2f2f2;
+        --ui-lib-light-button-color-content: #0f0f0f
+    }
+}
+
+.buttons-K4u4Ng3Z {
+    display: flex;
+    justify-content: flex-end
+}
+
+.text-K4u4Ng3Z {
+    color: #fff;
+    font-size: 14px;
+    line-height: 21px
+}
+
+html.theme-dark .text-K4u4Ng3Z {
+    color: #fff
+}
+
+.button-K4u4Ng3Z {
+    box-shadow: none;
+    cursor: default;
+    float: right;
+    margin-top: 15px;
+    --ui-lib-light-button-color-bg: #f2f2f2;
+    --ui-lib-light-button-color-border: #f2f2f2;
+    --ui-lib-light-button-color-content: #0f0f0f
+}
+
+@media (any-hover:hover) {
+    .button-K4u4Ng3Z:hover {
+        --ui-lib-light-button-color-bg: #ebebeb;
+        --ui-lib-light-button-color-border: #ebebeb
+    }
+}
+
+.button-K4u4Ng3Z:focus-visible {
+    box-shadow: 0 0 0 6px var(--ui-lib-light-button-color-bg)
+}

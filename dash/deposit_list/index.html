@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <!-- IMPORTED TABLE -->
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <!-- IMPORTED TABLE END -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Approved Deposit | Bitboldx - User Dashboard</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../deposit_list/index/secured/images/favicon.png">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="../deposit_list/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/vendors/data-tables/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/vendors/data-tables/extensions/responsive/css/responsive.dataTables.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/vendors/data-tables/css/select.dataTables.min.css">
+
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../deposit_list/index/secured/app-assets/css/pages/data-tables.min.css">
+
+    <link rel="stylesheet" type="text/css" href="../deposit_list/index/secured/app-assets/css/custom/custom.css">
+
+
+
+
+    <style>
+        th {
+            font-weight: 600 !important;
+            color: #01123c !important;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+
+        .ask-box {
+            padding: 20px 0 20px 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        .ask-circle {
+            float: left;
+            width: 100px;
+            height: 100px;
+            border-radius: 100%;
+            text-align: center;
+            margin-right: 25px;
+        }
+
+        .ask-circle img {
+            width: 100% !important;
+        }
+
+        .ask-info {
+            margin: 0 65px 0 85px;
+            color: #fff;
+        }
+
+        .ask-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .mb-0 {
+            margin-bottom: 0px !important;
+        }
+
+
+
+        .ask-arrow {
+            top: 0;
+            position: absolute;
+            right: 0;
+            width: 60px;
+            height: 100%;
+            text-align: center;
+            float: right;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .ask-arrow span {
+            border-radius: 100%;
+            background: #fff;
+            display: inline-block;
+            padding: 4px;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            font-weight: normal;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
+
+        .al-stef {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+
+        .referal-head {
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+        }
+
+        .referal-head h2 {
+            font-size: 30px;
+            color: #fff !important;
+        }
+
+        .referal-head p {
+            font-size: 16px;
+            color: #fff !important;
+        }
+
+        .referal-head h3,
+        .referal-head p,
+        .referal-head h2,
+        .referal-head span,
+        .referal-head h4 {
+            color: #fff !important;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+
+        .tre td {
+            /* text-align: left !important; */
+        }
+
+        .credit-amount.orange-bg.pull-right h3 {
+            font-size: 30px !important;
+            font-weight: bold !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h4 {
+            font-size: 24px !important;
+            font-weight: bold !important;
+        }
+
+        .gradient-blue {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+        }
+
+        section .content-body {
+            padding: 5px 20px 30px 20px;
+            border: 1px solid #e8e8e8;
+            border-top: 0px;
+            -webkit-transition: 800ms;
+            -moz-transition: 800ms;
+            -o-transition: 800ms;
+            transition: 800ms;
+        }
+
+        .credit-amount {
+            position: absolute;
+            right: 30px;
+            top: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card .card-header-warning .card-icon,
+        .orange-bg {
+            background: linear-gradient(60deg, #ffa726, #fb8c00);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .tty {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .mt-30 {
+            margin-top: 30px !important;
+        }
+
+        .tre thead tr {
+            background: linear-gradient(45deg, #303f9f, #7b1fa2) !important;
+            color: #fff !important;
+            font-size: 18px !important;
+        }
+
+
+        .tre thead tr th {
+            font-weight: bold !;
+            color: #fff !important;
+            font-size: 18px !important;
+            text-align: center;
+        }
+
+        .tre td {
+            text-align: center;
+        }
+
+        @media(max-width: 900px) {
+            .tre thead tr th {
+                font-size: 14px !important;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        @media(max-width: 455px) {
+            .ttrwe {
+                float: none !important;
+                padding: 5px !important;
+            }
+
+            .rtere>.col,
+            .hhjyuuy {
+                padding: 0px !important;
+            }
+
+
+        }
+
+
+
+        @media(max-width: 615px) {
+            .credit-amount.orange-bg.pull-right {
+                display: none !important;
+            }
+
+
+        }
+
+        .al-stef {
+            background: #01123c !important;
+        }
+
+        .gradient-45deg-indigo-purple,
+        footer {
+            background: #01123c !important;
+        }
+    </style>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local auth data
+            console.log('User logged out locally');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI with User Profile Data
+        function updateProfileUI(doc) {
+            // Boolean check for active status (true/false)
+            if (doc.active === true) {
+                hideSpinnerModal();
+                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                document.getElementById("country").innerHTML = doc.country;
+
+                // Set profile images with fallback paths
+                const profileImg = !doc.profileImage ? "../deposit_list/index/secured/images/userlogo.png" : doc.profileImage;
+                document.getElementById("pmler").src = profileImg;
+                document.getElementById("pmler2").src = profileImg;
+
+                localStorage.setItem("currency", doc.currency);
+            } else {
+                // Redirect if account is disabled
+                window.location.href = "../index.html";
+            }
+        }
+
+        // 3. Fetch and Render Approved Deposits
+        async function fetchApprovedDeposits(userUuid) {
+            const tableData = document.getElementById("tableData");
+            const empty = document.getElementById("empty");
+            const container = document.getElementById("cvcx2");
+
+            const { data, error } = await supabase
+                .from('history')
+                .select('*')
+                .eq('uuid', userUuid)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Error fetching approved deposits:', error.message);
+                return;
+            }
+
+            // Clear existing rows for real-time refresh
+            container.innerHTML = "";
+
+            if (data && data.length > 0) {
+                empty.classList.add("hide");
+                tableData.classList.remove("hide");
+
+                data.forEach(doc => {
+                    const currency = localStorage.getItem("currency") || "";
+                    const row = `
+                    <tr>
+                        <td class="cell" data-title="ID">${doc.id}</td>
+                        <td class="cell" data-title="Date / Time">${doc.date}</td>
+                        <td class="cell" data-title="Amount">${currency}${doc.amount}</td>
+                        <td class="cell" data-title="Wallet">${doc.address}</td>
+                        <td class="cell" data-title="Crypto">${doc.cryptoCurrnecy}</td>
+                        <td class="cell" data-title="Status">${doc.status}</td>
+                    </tr>`;
+                    container.insertAdjacentHTML('beforeend', row);
+                });
+            } else {
+                empty.classList.remove("hide");
+                tableData.classList.add("hide");
+            }
+        }
+
+        // 4. Main Initialization Logic
+        async function initApprovedDepositsPage() {
+            showSpinnerModal();
+
+            // Check local session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch Initial User Data
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateProfileUI(user);
+            await fetchApprovedDeposits(userUuid);
+
+            // 5. REAL-TIME DATA FLOW
+            // Listen for profile changes (e.g., account deactivation)
+            supabase
+                .channel('user-profile-sync')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    updateProfileUI(payload.new);
+                })
+                .subscribe();
+
+            // Listen for deposit status changes (e.g., a pending deposit becomes approved)
+            supabase
+                .channel('approved-deposit-sync')
+                .on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table: 'pendingDeposit',
+                    filter: `uuid=eq.${userUuid}`
+                }, () => {
+                    fetchApprovedDeposits(userUuid); // Refresh list on any change
+                })
+                .subscribe();
+        }
+
+        // Execute on page load
+        initApprovedDepositsPage();
+
+        // Logout Event Listener
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+
+    </script>
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../deposit_list/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../deposit_list/index/secured/images/userlogo.png" alt="" id="pmler2"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav-->
+    <div id="main">
+        <div class="row">
+            <div class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s10 m6 l6">
+                            <h5 class="breadcrumbs-title mt-0 mb-0"><span>Approved Deposit</span></h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item" style="color: #fff;">Home
+                                </li>
+                                <li class="breadcrumb-item active" style="color: #fff;">Approved Deposit
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="container">
+                    <div class="section section-data-tables">
+
+                        <!-- DataTables example -->
+                        <div class="row">
+                            <div class="col s12 m12 l12">
+                                <div id="button-trigger" class="card card card-default scrollspy">
+                                    <div class="card-content">
+
+                                        <!-- start here-->
+                                        <div class="" id="empty">
+                                            <div class="" style="padding: 10px 2px;">
+
+                                                <div class="row">
+                                                    <div class="col s12 m8 offset-m2">
+                                                        <div class="card gradient-shadow al-stef border-radius-3">
+                                                            <div class="card-content center">
+                                                                <img src="../deposit_list/index/secured/app-assets/images/custom-images/undraw_no_data_qbuo.svg"
+                                                                    alt="images" class="width-40" />
+                                                                <h5 class="white-text lighten-4">Empty Investments list
+                                                                </h5>
+                                                                <p class="white-text lighten-4">You have not made any
+                                                                    deposit yet. Please make deposit and start investing
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+
+
+                                        <!-- SPINNER DIV -->
+                                        <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                                            <div class="spinner-content">
+                                                <div class="spinner"></div>
+                                                <p>Loading, please wait...</p>
+                                            </div>
+                                        </div>
+                                        <!-- SPINNER DIV -->
+
+
+
+                                        <!-- IMPORTED TABLE -->
+
+                                        <div class="limiter hide" id="tableData">
+                                            <table class="table">
+
+                                                <thead class="row header">
+                                                    <tr>
+                                                        <th class="cell">
+                                                            ID
+                                                        </th>
+                                                        <th class="cell">
+                                                            Date / Time
+                                                        </th>
+                                                        <th class="cell">
+                                                            Amount
+                                                        </th>
+                                                        <th class="cell">
+                                                            Wallet
+                                                        </th>
+                                                        <th class="cell">
+                                                            Crypto
+                                                        </th>
+                                                        <th class="cell">
+                                                            Status
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+
+                                                <thead id="cvcx2">
+                                                    <tr>
+
+
+                                                    </tr>
+                                                </thead>
+
+
+
+                                            </table>
+                                        </div>
+
+
+                                        <!-- IMPORTED TABLE END -->
+
+                                        <!-- end here -->
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div><!-- START RIGHT SIDEBAR NAV -->
+
+                </div>
+                <div class="content-overlay"></div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Page Main-->
+
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../deposit_list/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../deposit_list/index/secured/app-assets/vendors/data-tables/js/jquery.dataTables.min.js"></script>
+    <script
+        src="../deposit_list/index/secured/app-assets/vendors/data-tables/extensions/responsive/js/dataTables.responsive.min.js"></script>
+    <script src="../deposit_list/index/secured/app-assets/vendors/data-tables/js/dataTables.select.min.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../deposit_list/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../deposit_list/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../deposit_list/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../deposit_list/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../deposit_list/index/secured/app-assets/js/scripts/data-tables.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+</body>
+
+
+<!--   -->
+
+</html>

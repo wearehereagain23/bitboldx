@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>Withdraw Funds | User Account Dashboard - Bitboldx</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="../withdraw-funds/index/secured/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../withdraw-funds/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../withdraw-funds/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../withdraw-funds/index/secured/app-assets/vendors/noUiSlider/nouislider.min.css"
+        type="text/css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../withdraw-funds/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../withdraw-funds/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../withdraw-funds/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+
+    <link rel="stylesheet" type="text/css" href="../withdraw-funds/index/secured/app-assets/css/pages/lock.min.css">
+    <link rel="stylesheet" href="sweetalert2/dist/sweetalert2.min.css">
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.1/dist/sweetalert2.all.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.1/dist/sweetalert2.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../config.js"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        function formatCurrency(amount, locale = 'en-US') {
+            return new Intl.NumberFormat(locale).format(amount);
+        }
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+
+        // 1. Local Logout Function
+        function signOutUser() {
+            localStorage.removeItem('user_session'); // Clear local auth data
+            console.log('User logged out locally');
+            window.location.href = "../../index.html";
+        }
+
+        // 2. Update UI & Local Storage with Real-time User Data
+        function updateDashboardData(doc) {
+            // Boolean check for active status
+            if (doc.active === false) {
+                window.location.href = "../index.html";
+                return;
+            }
+
+            hideSpinnerModal();
+
+            // Update DOM
+            document.getElementById("pmler").src = !doc.profileImage ? "../withdraw-funds/index/secured/images/userlogo.png" : doc.profileImage;
+            document.getElementById("pmler2").src = !doc.profileImage ? "../withdraw-funds/index/secured/images/userlogo.png" : doc.profileImage;
+            document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+            document.getElementById("country").innerHTML = `${doc.country}`;
+
+            // Sync to LocalStorage for use in the Form Logic
+            localStorage.setItem("pendingwithdraw", doc.pendingwithdraw);
+            localStorage.setItem("AB", doc.accountBalance);
+            localStorage.setItem("currency", doc.currency);
+            localStorage.setItem("progress", doc.progress);
+            localStorage.setItem("withdrawStatus", doc.withdrawStatus); // Now a boolean
+            localStorage.setItem("name", `${doc.firstName} ${doc.lastName}`);
+            localStorage.setItem("userEmail", doc.email);
+        }
+
+        // 3. Initialize Withdrawal Page
+        async function initWithdrawal() {
+            showSpinnerModal();
+
+            // Check local auth session
+            const session = JSON.parse(localStorage.getItem('user_session'));
+            if (!session || !session.isLoggedIn || !session.uuid) {
+                window.location.href = "../../index.html";
+                return;
+            }
+
+            const userUuid = session.uuid;
+
+            // Fetch initial data
+            const { data: user, error } = await supabase
+                .from('bitboldxusers')
+                .select('*')
+                .eq('uuid', userUuid)
+                .single();
+
+            if (error || !user) {
+                signOutUser();
+                return;
+            }
+
+            updateDashboardData(user);
+
+            // 4. REALTIME DATA FLOW
+            // Listen for balance/status updates from the database
+            supabase
+                .channel('withdraw-user-sync')
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'bitboldxusers',
+                    filter: `uuid=eq.${userUuid}`
+                }, payload => {
+                    console.log('Real-time data update:', payload.new);
+                    updateDashboardData(payload.new);
+                })
+                .subscribe();
+
+            // Toggle form sections based on method
+            const withdrawalMethodDropdown = document.getElementById("withdrawalMethod");
+            withdrawalMethodDropdown.addEventListener("change", function () {
+                const val = this.value;
+                if (val === "Bank Transfer") {
+                    document.getElementById('banksection').classList.remove("hide");
+                    document.getElementById('cryptofom').classList.add("hide");
+                } else {
+                    document.getElementById('banksection').classList.add("hide");
+                    document.getElementById('cryptofom').classList.remove("hide");
+                }
+            });
+
+            // 5. WITHDRAWAL SUBMISSION LOGIC
+            const mainForm = document.getElementById('form');
+            mainForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const formData = new FormData(mainForm);
+
+                const amount = Number(formData.get('amount'));
+                const methodType = formData.get('withdrawalMethod');
+                const userAB = Number(localStorage.getItem("AB"));
+                const userProgress = Number(localStorage.getItem("progress"));
+                const canWithdraw = localStorage.getItem("withdrawStatus") === 'true'; // Convert string from storage to boolean
+
+                showSpinnerModal();
+
+                // Basic Validation
+                if (amount <= 0 || isNaN(amount)) {
+                    hideSpinnerModal();
+                    return Swal.fire('Error', 'Enter a valid amount', 'warning');
+                }
+
+                if (userAB <= 0 || amount > userAB) {
+                    hideSpinnerModal();
+                    return Swal.fire('Error', 'Insufficient funds', 'warning');
+                }
+
+                // Eligibility Checks
+                if (userProgress < 100) {
+                    hideSpinnerModal();
+                    return Swal.fire({
+                        title: 'NOT ELIGIBLE',
+                        text: `Trading progress is at ${userProgress}%. You need 100%.`,
+                        icon: 'warning'
+                    });
+                }
+
+                if (!canWithdraw) {
+                    hideSpinnerModal();
+                    return Swal.fire({
+                        title: 'WITHDRAWAL INACTIVE',
+                        text: `Your withdraw status is currently disabled. Contact support.`,
+                        icon: 'warning'
+                    });
+                }
+
+                try {
+                    let transactionDetails = {};
+
+                    if (methodType === "Bank Transfer") {
+                        transactionDetails = {
+                            crypto_bank: formData.get('bank_name'),
+                            address_account: formData.get('acct_no'),
+                            acct_name: formData.get('acct_name'),
+                            swift: formData.get('acct_swift')
+                        };
+                        if (!transactionDetails.crypto_bank || !transactionDetails.address_account) {
+                            throw new Error("Please fill all bank details");
+                        }
+                    } else {
+                        transactionDetails = {
+                            crypto_bank: formData.get('pay_method'),
+                            address_account: formData.get('btc_address'),
+                            acct_name: '-',
+                            swift: '-'
+                        };
+                        if (!transactionDetails.crypto_bank || !transactionDetails.address_account) {
+                            throw new Error("Please fill all crypto details");
+                        }
+                    }
+
+                    // A. Insert into withdraw table
+                    const { error: withdrawErr } = await supabase.from('withdraw').insert({
+                        ...transactionDetails,
+                        amount: amount,
+                        date: new Date(),
+                        uuid: userUuid,
+                        status: 'Pending'
+                    });
+
+                    if (withdrawErr) throw withdrawErr;
+
+                    // B. Update Users Table (Deduct Balance / Increase Pending)
+                    const newPending = amount + Number(localStorage.getItem("pendingwithdraw"));
+                    const newBalance = userAB - amount;
+
+                    const { error: userUpdateErr } = await supabase
+                        .from('bitboldxusers')
+                        .update({
+                            pendingwithdraw: newPending,
+                            accountBalance: newBalance
+                        })
+                        .eq('uuid', userUuid);
+
+                    if (userUpdateErr) throw userUpdateErr;
+
+                    // C. Add Notification
+                    await supabase.from('notifications').insert({
+                        title: 'Withdrawal Requested',
+                        message: `Withdrawal of ${localStorage.getItem("currency")}${formatCurrency(amount)} via ${methodType} is pending.`,
+                        date: new Date(),
+                        uuid: userUuid,
+                    });
+
+                    hideSpinnerModal();
+
+                    // D. Redirect to success page
+                    Swal.fire({
+                        title: 'SUCCESSFUL',
+                        text: "Withdraw request sent successfully",
+                        icon: 'success',
+                        allowOutsideClick: false
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Option 1: Reset the specific form fields
+                            mainForm.reset();
+
+                            // Option 2 (Recommended if you have dynamic UI): Refresh/Redirect
+                            // window.location.reload(); 
+                        }
+                    });
+
+                } catch (err) {
+                    hideSpinnerModal();
+                    Swal.fire('Error', err.message || "Something went wrong", 'error');
+                }
+            });
+        }
+
+        // Run Initialization
+        initWithdrawal();
+
+        // Logout Event
+        document.getElementById('out').addEventListener('click', (e) => {
+            e.preventDefault();
+            signOutUser();
+        });
+    </script>
+
+
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../withdraw-funds/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up" src="../logo2.png"
+                        alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../withdraw-funds/index/secured/images/userlogo.png" alt="" id="pmler2"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;" id="country">
+
+
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../notification/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan active" href="#"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav--> <!-- END: SideNav-->
+
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row">
+            <div style="background: url(../site-images/image-8.jpg) !important; background-position: center;
+             background-size: cover !important; background-repeat: no-repeat; height: 250px !important;"
+                class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s12">
+                            <h5 class="breadcrumbs-title mt-0 mb-0" style="color: #fff; text-transform: capitalize;">
+                                <span> funds withdrawal </span>
+                            </h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item"><a href="../index.html">Home</a>
+                                </li>
+                                <li class="breadcrumb-item active"><a href="#" style="text-transform: capitalize;">Funds
+                                        withdrawal</a>
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- plan -->
+            <div class="row">
+                <div class="col s12">
+                    <div class="container">
+
+
+
+                        <!-- SPINNER DIV -->
+                        <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                            <div class="spinner-content">
+                                <div class="spinner"></div>
+                                <p>Loading, please wait...</p>
+                            </div>
+                        </div>
+                        <!-- SPINNER DIV -->
+
+                        <div id="lock-screen" class="row" style="height: unset;">
+                            <div class="col s12 m8 l11 z-depth-4 card-panel border-radius-6 forgot-card">
+                                <form class="login-form" id="form">
+                                    <div class="row">
+                                        <div class="input-field col s12 center-align mt-10">
+                                            <img class="z-depth-4 circle responsive-img" width="100"
+                                                src="../withdraw-funds/index/secured/app-assets/images/bitcoin-usd-bg-770x433.jpg"
+                                                alt="">
+                                            <h5>Apply for funds withdrawal</h5>
+
+                                            <span style="width: 90%; display: block; margin: 0 auto;"> Supply the
+                                                information required below. <br> The specified amount will be payed into
+                                                the bitcoin wallet address you specified after your withdrawal request
+                                                has been reviewed and approved by the Bitboldx accounts
+                                                managers.</span>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <style>
+                                        @media(max-width: 400px) {
+                                            .ghjd {
+                                                font-size: 12px !important;
+                                            }
+                                        }
+                                    </style>
+
+                                    <div class="row margin">
+
+                                        <div class="col col s12 m8 offset-m2 l6 offset-l3">
+                                            <label for="withdrawal_method">Select Withdrawal Method</label>
+                                            <select style="height: 3.25rem" name="withdrawalMethod" class="form-control"
+                                                id="withdrawalMethod">
+                                                <option value="Crypto Transfer">Crypto Transfer</option>
+                                                <option value="Bank Transfer">Bank Transfer</option>
+                                            </select>
+                                        </div>
+                                        <!-- /.form group -->
+                                        <div id="cryptofom" class="">
+                                            <div class="col col s12 m8 offset-m2 l6 offset-l3">
+                                                <label for="withdrawal_method">Select Network</label>
+                                                <select data-placeholder="Select Method of Payment..." name="pay_method"
+                                                    id="pay_method" class="standardSelect form-control" tabindex="1">
+                                                    <option selected="" disabled>Please Select Method
+                                                    </option>
+                                                    <option value="Bitcoin">Bitcoin</option>
+                                                    <option value="Bitcoin Cash">Bitcoin Cash</option>
+                                                    <option value="Ethereum">Ethereum</option>
+                                                    <option value="Litecoin">Litecoin</option>
+                                                    <option value="Dogecoin">Dogecoin</option>
+                                                    <option value="Tron">Tron</option>
+                                                    <option value="Payeer">Payeer</option>
+                                                    <option value="USDT">USDT</option>
+                                                    <option value="USDT-BEP20">USDT-BEP20</option>
+                                                    <option value="USDT-ERC20">USDT-ERC20</option>
+                                                    <option value="USDT-TRC20">USDT-TRC20</option>
+                                                    <option value="Matic">Matic</option>
+                                                    <option value="Ada">Ada</option>
+                                                    <option value="XRP">XRP</option>
+                                                    <option value="Perfect Money">Perfect Money</option>
+                                                    <option value="Safemoon">Safemoon</option>
+                                                    <option value="BNB">BNB</option>
+                                                    <option value="Shiba Inu">Shiba Inu</option>
+                                                    <option value="Polkadot">Polkadot</option>
+                                                    <option value="Mana">Mana</option>
+                                                </select>
+                                            </div>
+
+                                            <div id="beneficiaryField1" style=""
+                                                class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                                <i class="material-icons prefix pt-2">settings</i>
+                                                <input name="btc_address" id="btc_address" value="" type="text">
+
+                                                <label class="ghjd" for="btc_address">Wallet Address</label>
+                                            </div>
+
+                                        </div>
+
+                                        <div id="banksection" class="hide">
+
+                                            <div id="beneficiaryField4" style=""
+                                                class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                                <i class="material-icons prefix pt-2">tag</i>
+                                                <input name="bank_name" id="bank_name" type="text">
+
+                                                <label class="ghjd" for="bank_name">Bank Name</label>
+                                            </div>
+
+                                            <div id="beneficiaryField5" style=""
+                                                class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                                <i class="material-icons prefix pt-2">tag</i>
+                                                <input name="acct_no" id="acct_no" type="Number">
+
+                                                <label class="ghjd" for="acct_no">Account Number</label>
+                                            </div>
+
+                                            <div id="beneficiaryField6" style=""
+                                                class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                                <i class="material-icons prefix pt-2">tag</i>
+                                                <input name="acct_name" id="acct_name" type="text">
+
+                                                <label class="ghjd" for="acct_name">Account Name</label>
+                                            </div>
+
+
+                                            <div id="beneficiaryField7" style=""
+                                                class="input-field col col s12 m8 offset-m2 l6 offset-l3">
+                                                <i class="material-icons prefix pt-2">tag</i>
+                                                <input name="acct_swift" id="acct_swift" type="text">
+
+                                                <label class="ghjd" for="acct_swift">Swift Code</label>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="input-field col s12 m6 offset-m3">
+                                            <i class="material-icons prefix pt-2">attach_money</i>
+                                            <input name="amount" required id="amount" type="text" inputmode="'Decimal">
+
+                                            <label for="amount">Amount To Withdraw</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="input-field col s12 m6 offset-m3">
+                                            <button type="submit" name="submit" id="form_submit"
+                                                style="display: flex;justify-content: center; align-items: center"
+                                                class="btn waves-effect waves-light border-round gradient-45deg-purple-deep-orange col s12">
+                                                <span> Apply for withdrawal</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-overlay"></div>
+                </div>
+            </div>
+            <!-- plan -->
+        </div>
+
+
+
+    </div>
+    <!-- END: Page Main-->
+
+
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../withdraw-funds/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../withdraw-funds/index/secured/app-assets/vendors/noUiSlider/nouislider.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../withdraw-funds/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../withdraw-funds/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../withdraw-funds/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../withdraw-funds/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../withdraw-funds/index/secured/app-assets/js/scripts/form-elements.min.js"></script>
+    <script src="../withdraw-funds/index/secured/app-assets/js/scripts/ui-alerts.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+    <script src="sweetalert2/dist/sweetalert2.min.js"></script>
+    <script src="wallet-address-validator-master/wallet-address-validator.min.js"></script>
+
+
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+</body>
+
+
+
+<!--   -->
+
+</html>

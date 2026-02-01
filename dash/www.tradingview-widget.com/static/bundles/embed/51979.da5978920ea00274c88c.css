@@ -1,0 +1,145 @@
+.button-iLKiGOdQ {
+    align-items: center;
+    background-color: var(--tv-list-item-button-background-color);
+    border-radius: 4px;
+    color: var(--tv-color-popup-element-toolbox-text, grey);
+    display: inline-flex;
+    font-size: 0;
+    height: 22px;
+    justify-content: center;
+    min-width: 22px;
+    width: 22px
+}
+
+.button-iLKiGOdQ.hovered-iLKiGOdQ,
+.button-iLKiGOdQ:active {
+    background-color: var(--tv-color-popup-element-toolbox-background-hover, var(--tv-list-item-button-background-hover-color, #dbdbdb));
+    color: var(--tv-color-popup-element-toolbox-text-hover, #0f0f0f)
+}
+
+@media (any-hover:hover) {
+    .button-iLKiGOdQ:hover {
+        background-color: var(--tv-color-popup-element-toolbox-background-hover, var(--tv-list-item-button-background-hover-color, #dbdbdb));
+        color: var(--tv-color-popup-element-toolbox-text-hover, #0f0f0f)
+    }
+}
+
+html.theme-dark .button-iLKiGOdQ.hovered-iLKiGOdQ,
+html.theme-dark .button-iLKiGOdQ:active {
+    background-color: var(--tv-color-popup-element-toolbox-background-hover, var(--tv-list-item-button-background-hover-color, #4a4a4a))
+}
+
+@media (any-hover:hover) {
+    html.theme-dark .button-iLKiGOdQ:hover {
+        background-color: var(--tv-color-popup-element-toolbox-background-hover, var(--tv-list-item-button-background-hover-color, #4a4a4a))
+    }
+}
+
+html.theme-dark .button-iLKiGOdQ.hovered-iLKiGOdQ,
+html.theme-dark .button-iLKiGOdQ:active {
+    color: var(--tv-color-popup-element-toolbox-text-hover, #dbdbdb)
+}
+
+@media (any-hover:hover) {
+    html.theme-dark .button-iLKiGOdQ:hover {
+        color: var(--tv-color-popup-element-toolbox-text-hover, #dbdbdb)
+    }
+}
+
+.button-iLKiGOdQ.disabled-iLKiGOdQ,
+.button-iLKiGOdQ.disabled-iLKiGOdQ:active {
+    background-color: var(--tv-list-item-button-disabled-background-color, #0000)
+}
+
+@media (any-hover:hover) {
+    .button-iLKiGOdQ.disabled-iLKiGOdQ:hover {
+        background-color: var(--tv-list-item-button-disabled-background-color, #0000)
+    }
+}
+
+html.theme-dark .button-iLKiGOdQ.disabled-iLKiGOdQ,
+html.theme-dark .button-iLKiGOdQ.disabled-iLKiGOdQ:active {
+    background-color: var(--tv-list-item-button-disabled-background-color, #0000)
+}
+
+@media (any-hover:hover) {
+    html.theme-dark .button-iLKiGOdQ.disabled-iLKiGOdQ:hover {
+        background-color: var(--tv-list-item-button-disabled-background-color, #0000)
+    }
+}
+
+.button-iLKiGOdQ {
+    outline: none;
+    overflow: visible;
+    position: relative
+}
+
+.button-iLKiGOdQ:focus {
+    outline: none
+}
+
+.button-iLKiGOdQ:focus-visible {
+    outline: none
+}
+
+.button-iLKiGOdQ:after {
+    border-color: #2962ff;
+    border-style: solid;
+    border-width: 2px;
+    box-sizing: border-box;
+    content: "";
+    display: none;
+    height: calc(100% + 4px);
+    left: -2px;
+    pointer-events: none;
+    position: absolute;
+    top: -2px;
+    width: calc(100% + 4px);
+    z-index: 1
+}
+
+html.theme-dark .button-iLKiGOdQ:after {
+    border-color: #2962ff
+}
+
+.button-iLKiGOdQ:after {
+    border-radius: 4px
+}
+
+.button-iLKiGOdQ.focused-iLKiGOdQ:after {
+    display: block
+}
+
+.button-iLKiGOdQ.active-iLKiGOdQ {
+    color: var(--tv-color-popup-element-toolbox-text-active-hover, #fff)
+}
+
+html.theme-dark .button-iLKiGOdQ.active-iLKiGOdQ {
+    color: var(--tv-color-popup-element-toolbox-text-active-hover, #0f0f0f)
+}
+
+.button-iLKiGOdQ.active-iLKiGOdQ.hovered-iLKiGOdQ,
+.button-iLKiGOdQ.active-iLKiGOdQ:active {
+    background-color: var(--tv-color-popup-element-toolbox-background-active-hover, #4a4a4a)
+}
+
+@media (any-hover:hover) {
+    .button-iLKiGOdQ.active-iLKiGOdQ:hover {
+        background-color: var(--tv-color-popup-element-toolbox-background-active-hover, #4a4a4a)
+    }
+}
+
+html.theme-dark .button-iLKiGOdQ.active-iLKiGOdQ.hovered-iLKiGOdQ,
+html.theme-dark .button-iLKiGOdQ.active-iLKiGOdQ:active {
+    background-color: var(--tv-color-popup-element-toolbox-background-active-hover, #dbdbdb)
+}
+
+@media (any-hover:hover) {
+    html.theme-dark .button-iLKiGOdQ.active-iLKiGOdQ:hover {
+        background-color: var(--tv-color-popup-element-toolbox-background-active-hover, #dbdbdb)
+    }
+}
+
+.hidden-iLKiGOdQ {
+    visibility: hidden
+}

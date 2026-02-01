@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+
+<html class="loading" lang="en" data-textdirection="ltr">
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+
+    <title>User Account Dashboard |Bitboldx Robotic Softwares</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="../roboticsoftwares/index/secured/images/favicon.png">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- BEGIN: VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="../roboticsoftwares/index/secured/app-assets/vendors/vendors.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../roboticsoftwares/index/secured/app-assets/vendors/flag-icon/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../roboticsoftwares/index/secured/app-assets/vendors/noUiSlider/nouislider.min.css"
+        type="text/css">
+    <!-- END: VENDOR CSS-->
+    <!-- BEGIN: Page Level CSS-->
+    <link rel="stylesheet" type="text/css"
+        href="../roboticsoftwares/index/secured/app-assets/css/themes/vertical-modern-menu-template/materialize.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../roboticsoftwares/index/secured/app-assets/css/themes/vertical-modern-menu-template/style.min.css">
+    <!-- END: Page Level CSS-->
+    <!-- BEGIN: Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../roboticsoftwares/index/secured/app-assets/css/custom/custom.css">
+    <!-- END: Custom CSS-->
+
+    <link rel="stylesheet" type="text/css" href="../roboticsoftwares/index/secured/app-assets/css/pages/lock.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="../roboticsoftwares/index/secured/app-assets/css/pages/pricing.min.css">
+    <link rel="stylesheet" href="sweetalert2/dist/sweetalert2.min.css">
+
+    <style>
+        @media screen and (max-width: 600px) {
+            .centerla {
+                text-align: center !important;
+            }
+        }
+
+        #nfp-plans,
+        #form-row,
+        #cryptocurrency-plans,
+        #forex-plans {
+            transition: visibility 0s, opacity 0.5s linear;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important;
+        }
+
+        section.box {
+            background-color: #ffffff;
+            margin: 15px 0;
+            display: inline-block;
+            width: 100%;
+            overflow: hidden;
+            -webkit-box-shadow: 0 2px 28px rgba(0, 0, 0, .1);
+            box-shadow: 0 2px 28px rgba(0, 0, 0, .1);
+        }
+
+        .referal-head {
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+        }
+
+        .referal-head h2 {
+            font-size: 30px;
+            color: #fff !important;
+        }
+
+        .referal-head p {
+            font-size: 16px;
+            color: #fff !important;
+        }
+
+        .referal-head h3,
+        .referal-head p,
+        .referal-head h2,
+        .referal-head span,
+        .referal-head h4 {
+            color: #fff !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h3 {
+            font-size: 30px !important;
+            font-weight: bold !important;
+        }
+
+        .credit-amount.orange-bg.pull-right h4 {
+            font-size: 24px !important;
+            font-weight: bold !important;
+        }
+
+        .theme-bg {
+            background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%), url(../site-images/image-8.jpg) !important;
+            background-position: center center;
+            background-size: cover;
+        }
+
+        section .content-body {
+            padding: 5px 20px 30px 20px;
+            border: 1px solid #e8e8e8;
+            border-top: 0px;
+            -webkit-transition: 800ms;
+            -moz-transition: 800ms;
+            -o-transition: 800ms;
+            transition: 800ms;
+        }
+
+        .credit-amount {
+            position: absolute;
+            right: 30px;
+            top: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card .card-header-warning .card-icon,
+        .orange-bg {
+            background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%) !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .tty {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .mt-30 {
+            margin-top: 30px !important;
+        }
+
+        .tre thead tr {
+            background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%) !important;
+            color: #fff !important;
+            font-size: 18px !important;
+        }
+
+
+        .tre thead tr th {
+            font-weight: bold !;
+            color: #fff !important;
+            font-size: 18px !important;
+            text-align: center;
+        }
+
+        .tre td {
+            text-align: center;
+        }
+
+        @media(max-width: 900px) {
+            .tre thead tr th {
+                font-size: 14px !important;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        @media(max-width: 455px) {
+            .ttrwe {
+                float: none !important;
+                padding: 5px !important;
+            }
+
+            .rtere>.col,
+            .hhjyuuy {
+                padding: 0px !important;
+            }
+
+
+        }
+
+
+
+        @media(max-width: 615px) {
+            .credit-amount.orange-bg.pull-right {
+                display: none !important;
+            }
+
+
+        }
+
+        .al-stef {
+            background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%) !important;
+        }
+
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <!-- POPUP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.min.js"></script>
+    <link rel="stylesheet" href="sweetalert2.min.css">
+    <script src="../../../config.js"></script>
+    <script type="module">
+
+
+
+        function showSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'flex';
+        }
+
+        function hideSpinnerModal() {
+            document.getElementById('spinnerModal').style.display = 'none';
+        }
+        showSpinnerModal();
+
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+        const supabase = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+
+        //sign out function
+        async function signOutUser() {
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                console.log('Error signing out:', error.message);
+            } else {
+                console.log('User signed out successfully');
+                window.location.href = "../../../index.html";
+            }
+        }
+
+        async function USER_ID() {
+            const { data, error } = await supabase.auth.getSession();
+
+            if (error) {
+                console.error('Error getting session:', error.message);
+            } else {
+                const user = data.session?.user;
+                if (user) {
+                    // user.id is the Supabase Auth UUID
+                    // get data
+                    const { data, error } = await supabase
+                        .from('bitboldxusers')
+                        .select('*')
+                        .eq('uuid', user.id)
+                        .order('created_at', { ascending: false });
+                    if (error) {
+                        console.error('Error fetching data:', error);
+                    } else {
+                        data.forEach(doc => {
+                            if (doc.active == 'Active') {
+                                hideSpinnerModal()
+                                document.getElementById("weuss").innerHTML = `${doc.firstName} ${doc.lastName}`;
+                                document.getElementById("country").innerHTML = doc.country;
+                                document.getElementById("flag").src = doc.countryFlag;
+                                document.getElementById("pmler").src = !doc.profileImage ? "../roboticsoftwares/index/secured/images/userlogo.png" : doc.profileImage;
+                                document.getElementById("pmler2").src = !doc.profileImage ? "../roboticsoftwares/index/secured/images/userlogo.png" : doc.profileImage;
+                                localStorage.setItem("currency", doc.currency);
+
+
+                            } else {
+                                window.location.href = "../../index.html";
+                            }
+                        });
+                    }
+
+
+                }
+            }
+
+
+        }
+        USER_ID();
+
+        //signning user out
+        document.getElementById('out').addEventListener('click', () => {
+            signOutUser();
+        });
+
+
+    </script>
+</head>
+<!-- END: Head-->
+
+<body
+    class="vertical-layout vertical-menu-collapsible page-header-dark vertical-modern-menu preload-transitions 2-columns   "
+    data-open="click" data-menu="vertical-modern-menu" data-col="2-columns">
+
+    <!-- BEGIN: Header-->
+
+    <style>
+        .sidenav li a.collapsible-header>i.material-icons,
+        .sidenav li>a>i.material-icons {
+
+            color: #562fa1;
+        }
+    </style>
+
+    <header class="page-topbar" id="header">
+        <div class="navbar navbar-fixed">
+            <nav style="background: #01123c !important;"
+                class="navbar-main navbar-color nav-collapsible sideNav-lock navbar-dark gradient-45deg-indigo-purple no-shadow">
+                <div class="nav-wrapper" style="background: #01123c !important;">
+
+                    <ul class="navbar-list right">
+                        <li class="dropdown-language"><a class="waves-effect waves-block waves-light translation-button"
+                                href="#" data-target="translation-dropdown">
+                                <!-- <span
+                                    class="flag-icon flag-icon-gb"></span> -->
+                            </a></li>
+
+                        <li class="hide-on-med-and-down"><a
+                                class="waves-effect waves-block waves-light toggle-fullscreen"
+                                href="javascript:void(0);"><i class="material-icons">settings_overscan</i></a></li>
+
+
+                        <li><a class="waves-effect waves-block waves-light profile-button" href="javascript:void(0);"
+                                data-target="profile-dropdown"><span class="avatar-status avatar-online"
+                                    style="width: 52px !important;"><img style="max-height: 50px; object-fit: cover"
+                                        src="../roboticsoftwares/index/secured/images/userlogo.png" id="pmler"
+                                        alt="avatar"><i></i></span></a></li>
+
+                    </ul>
+                    <!-- translation-button-->
+                    <ul class="" id="translation-dropdown">
+                        <div style="" id="ytWidget"></div>
+                        <script
+                            src="https://translate.yandex.net/website-widget/v1/widget.js?widgetId=ytWidget&pageLang=en&widgetTheme=dark&autoMode=true"
+                            type="text/javascript"></script>
+                    </ul>
+                    <ul class="dropdown-content" id="profile-dropdown">
+
+                    </ul>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <aside class="sidenav-main nav-expanded nav-lock nav-collapsible sidenav-light sidenav-active-square">
+        <div class="brand-sidebar" style="background: white !important;">
+            <h1 class="logo-wrapper"><a class="brand-logo darken-1" href="../../index.html"><img
+                        style="width: 150px;    object-fit: contain;" class="hide-on-med-and-down" src="../../logo.png"
+                        alt="Bitboldx Logo" />
+
+                    <!-- <img style="margin-left: 35px" class="show-on-medium-and-down hide-on-med-and-up"
+                        src="../../logo2.png" alt="Bitboldx Logo" /><span class="logo-text hide-on-med-and-down"
+                        style="font-size: 12px; color: #fff"></a><a class="navbar-toggler" href="#"><i
+                        class="material-icons">radio_button_checked</i></a></h1> -->
+        </div>
+
+        <ul class="sidenav sidenav-collapsible leftside-navigation collapsible sidenav-fixed menu-shadow" id="slide-out"
+            data-menu="menu-navigation" data-collapsible="menu-accordion">
+
+            <li style="display: inline-block; width: 100%;">
+
+
+                <div class="row valign-wrapper mt-10 pt-2 animate fadeLeft"
+                    style="background: #01123c !important;  margin-top: 0px !important">
+                    <div class="col s3 media-image">
+                        <img src="../roboticsoftwares/index/secured/images/userlogo.png" alt="" id="pmler2"
+                            class="circle z-depth-2 responsive-img"
+                            style="  max-width: 100%; height: 50px; width: 50px;">
+                        <!-- notice the "circle" class -->
+                    </div>
+                    <div class="col s9" style="color: #fff;display: flex;flex-direction: column; ">
+
+                        <div>
+                            <p class="m-0 subtitle font-weight-700"
+                                style="font-size: 13px; height: 23px; display: block" id="weuss"></p>
+
+                            <p class="m-0 subtitle font-weight-700" style="display: inline-flex;">
+                                <span style="font-size: 14px;" id="country">
+                                </span>
+                                <!-- <img style="margin-left: 10px;" src="https://lipis.github.io/flag-icon-css/flags/4x3/ch.svg" alt="User's Country" width="20"> -->
+                                <img style="margin-left: 10px;"
+                                    src="../roboticsoftwares/index/secured/images/userlogo.png" id="flag"
+                                    alt="User's Country" width="20">
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../index.html"><i
+                        class="material-icons">dashboard</i><span class="menu-title"
+                        data-i18n="Chat">Dashboard</span></a>
+            </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../notifications/index.html"><i
+                        class="material-icons">mail_outline</i>
+
+                    <span class="menu-title" data-i18n="Mail">Notifications</span>
+
+
+
+                </a>
+            </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../fund-wallet/index.html"><i
+                        class="material-icons">account_balance_wallet</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Fund Account</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../investments/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Deposit</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../trade_history/index.html"><i
+                        class="material-icons">dns</i><span class="menu-title" data-i18n="Kanban"><b>Trade
+                            History</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../withdraw-funds/index.html"><i
+                        class="material-icons">attach_money</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdraw Funds</b></span></a> </li>
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../copier/index.html"><i
+                        class="material-icons">content_copy</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Copy Trading</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="modal-trigger waves-effect waves-cyan " href="../../market_history/index.html"><i
+                        class="material-icons">shopping_bag</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Pending Withdraw</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../deposit_list/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Approved Deposit</b></span></a> </li>
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../withdrawal-history/index.html"><i
+                        class="material-icons">folder</i><span class="menu-title" data-i18n="Kanban"><b>
+                            Withdrawal History</b></span></a> </li>
+
+
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../referrals/index.html"><i
+                        class="material-icons">format_list_bulleted</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Referrals</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../profile/index.html"><i
+                        class="material-icons">account_circle</i><span class="menu-title" data-i18n="Kanban"><b>Account
+                            Settings</b></span></a> </li>
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../open-ticket/index.html"><i
+                        class="material-icons">confirmation_number</i><span class="menu-title"
+                        data-i18n="Kanban"><b>Create Ticket</b></span></a> </li>
+
+
+
+            <li class="bold"><a class="waves-effect waves-cyan " href="../../my-tickets/index.html"><i
+                        class="material-icons">local_activity</i><span class="menu-title" data-i18n="Kanban"><b>My
+                            Tickets</b></span></a> </li>
+
+
+
+            <li id="out" class="bold"><a class="waves-effect waves-cyan "><i class="material-icons">exit_to_app</i><span
+                        class="menu-title" data-i18n="Kanban"><b>Logout</b></span></a> </li>
+
+        </ul>
+        <div class="navigation-background"></div>
+        <a style="background: #ddebfb !important;"
+            class="sidenav-trigger btn-sidenav-toggle btn-floating btn-medium waves-effect waves-light hide-on-large-only"
+            href="#" data-target="slide-out"><i class="material-icons" style="color: black;">menu</i></a>
+    </aside>
+
+    <!-- END: SideNav-->
+
+    <!-- END: SideNav-->
+
+    <!-- BEGIN: Page Main-->
+    <div id="main">
+        <div class="row" style="margin-top: 20px;">
+            <div style="background: linear-gradient(#07132fc7, rgb(22 68 132 / 86%) 99.58%), url(app-assets/images/bg-1.jpg) !important; background-position: center;
+        background-size: cover !important; background-repeat: no-repeat; height: 250px !important;"
+                class="content-wrapper-before gradient-45deg-indigo-purple"></div>
+            <div class="breadcrumbs-dark pb-0 pt-4" id="breadcrumbs-wrapper">
+                <!-- Search for small screen-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col s10 m6 l6">
+                            <h5 class="breadcrumbs-title mt-0 mb-0"><span>Our Market Products</span></h5>
+                            <ol class="breadcrumbs mb-0">
+                                <li class="breadcrumb-item"><a href="../../index.html">Home</a>
+                                </li>
+
+                                <li class="breadcrumb-item active">Marketplace
+                                </li>
+                            </ol>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <style>
+                .card .card-image {
+                    background: #01123c !important;
+                }
+            </style>
+
+
+            <!-- SPINNER DIV -->
+            <div id="spinnerModal" class="spinner-modal" style="display: none;">
+                <div class="spinner-content">
+                    <div class="spinner"></div>
+                    <p>Loading, please wait...</p>
+                </div>
+            </div>
+            <!-- SPINNER DIV -->
+
+
+            <!-- referral -->
+            <div class="clearfix"></div>
+
+
+            <div class="col l12 ttrwe" style="margin-top: 20px;">
+                <section class="box">
+                    <div class="referal-head theme-bg">
+                        <h2 class="w-text mt-0 boldy">Robotic Softwares</h2>
+                        <p class="w-text mb-0">Welcome to the Market! Here you can Purchase various automated trading
+                            bots <span style="color: orange!important; font-weight: bold">(ROBOTIC TRADING
+                                SOFTWARES)</span>, which gives you 99% assurance of winning almost all your trades and
+                            earn more profits without much stress.</p>
+
+                    </div>
+                    <div class="content-body">
+
+
+
+                        <!-- plans crypto -->
+
+
+                        <div style="display: inline-block;" class="row" id="cryptocurrency-plans">
+                            <div class="col s12"
+                                style="color: white; padding: 5px; margin-bottom:20px; background-color: #562fa1; margin-left: 0px; border:1px dashed goldenrod; font-weight: bold;">
+                                <span><i class="material-icons">shopping_cart
+                                    </i> The Auto trading bot can only be activated by the bot department, message the
+                                    customers service for more information.</span>
+
+                            </div>
+                            <div class="plans-container">
+                                <div class="col s12 m12">
+                                    <div class="card efxsoftware animate fadeLeft">
+                                        <div class="card-image gradient-45deg-light-blue-cyan waves-effect">
+                                            <div class="col-12 card-title"
+                                                style="color: white; padding: 10px; margin-bottom:20px; background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important; background-color: #00370c; margin-left: 0px;  font-weight: bold;">
+                                                <span style="padding-left:10px;">EXC Robotic software v9.8</span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col s12 m4 l2 text-center centerla">
+                                                    <center><img
+                                                            src="../roboticsoftwares/index/secured/images/market/trading bot.jpg"
+                                                            style="width: 150px!important; height: 150px!important;"
+                                                            alt="" class=""></center>
+                                                </div>
+                                                <div class="col s12 m4 l8 centerla">
+                                                    <p class="white-text">
+                                                        EXC Robotic software v9.8
+                                                    </p>
+                                                    <p class="white-text" style="color: #6c757d !important">
+                                                        Features Include:
+                                                    </p>
+                                                    <p class="white-text">
+                                                        2 Daily Trades | 75% Winning | 100% Automated Bot Trading
+                                                    </p>
+                                                    <p class="white-text">
+                                                        Min purchase <span style="color: #007bff">$500</span> Max
+                                                        purchase <span style="color: #007bff">$50,000</span>
+                                                    </p>
+                                                </div>
+                                                <div class="col s12 m4 l2 text-center">
+                                                    <h5 class="white-text" style="">
+                                                        $2,459.99
+                                                    </h5>
+                                                    <p style="color: orange;">
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                    </p>
+                                                    <p class="white-text" style="margin-top: -10px">
+                                                        Used 198587
+                                                    </p>
+                                                    <p><a href="#efxsoftware"
+                                                            class="waves-effect waves-light btn modal-trigger"> Buy
+                                                            Software </a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col s12 m12">
+                                    <div class="card hoverable animate fadeLeft">
+                                        <div class="card-image gradient-45deg-light-blue-cyan waves-effect">
+                                            <div class="col-12 card-title"
+                                                style="color: white; padding: 10px; margin-bottom:20px; background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important; background-color: #00370c; margin-left: 0px;  font-weight: bold;">
+                                                <span style="padding-left:10px;">JNT Auto trade bot V7.5</span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col s12 m4 l2 text-center centerla">
+                                                    <center><img
+                                                            src="../roboticsoftwares/index/secured/images/market/trading bot 2.jpg"
+                                                            style="width: 150px!important; height: 150px!important;"
+                                                            alt="" class=""></center>
+                                                </div>
+                                                <div class="col s12 m4 l8 centerla">
+                                                    <p class="white-text">
+                                                        JNT Auto trade bot V7.5
+                                                    </p>
+                                                    <p class="white-text" style="color: #6c757d !important">
+                                                        Features Include:
+                                                    </p>
+                                                    <p class="white-text">
+                                                        5 Daily Trades | 75% Winning | 100% Automated Bot Trading
+                                                    </p>
+                                                    <p class="white-text">
+                                                        Min purchase <span style="color: #007bff">$500</span> Max
+                                                        purchase <span style="color: #007bff">$50,000</span>
+                                                    </p>
+                                                </div>
+                                                <div class="col s12 m4 l2 text-center">
+                                                    <h5 class="white-text" style="">
+                                                        $4,599.99
+                                                    </h5>
+                                                    <p style="color: orange;">
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                    </p>
+                                                    <p class="white-text" style="margin-top: -10px">
+                                                        Used 98547
+                                                    </p>
+                                                    <p><a href="#morganautobot"
+                                                            class="waves-effect waves-light btn modal-trigger">Buy
+                                                            Software</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col s12 m12">
+                                    <div class="card hoverable animate fadeLeft">
+                                        <div class="card-image gradient-45deg-light-blue-cyan waves-effect">
+                                            <div class="col-12 card-title"
+                                                style="color: white; padding: 10px; margin-bottom:20px; background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important; background-color: #00370c; margin-left: 0px;  font-weight: bold;">
+                                                <span style="padding-left:10px;">BTC-USD Auto Trade bot V12.6</span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col s12 m4 l2 text-center centerla">
+                                                    <center><img
+                                                            src="../roboticsoftwares/index/secured/images/market/trading bot 3.jpg"
+                                                            style="width: 150px!important; height: 150px!important;"
+                                                            alt="" class=""></center>
+                                                </div>
+                                                <div class="col s12 m4 l8 centerla">
+                                                    <p class="white-text">
+                                                        BTC-USD Auto Trade bot V12.6
+                                                    </p>
+                                                    <p class="white-text" style="color: #6c757d !important">
+                                                        Features Include:
+                                                    </p>
+                                                    <p class="white-text">
+                                                        10 Daily Trades | 85% Winning | 100% Automated Bot Trading
+                                                    </p>
+                                                    <p class="white-text">
+                                                        Min purchase <span style="color: #007bff">$500</span> Max
+                                                        purchase <span style="color: #007bff">$50,000</span>
+                                                    </p>
+                                                </div>
+                                                <div class="col s12 m4 l2 text-center">
+                                                    <h5 class="white-text" style="">
+                                                        $7,959.99
+                                                    </h5>
+                                                    <p style="color: orange;">
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                    </p>
+                                                    <p class="white-text" style="margin-top: -10px">
+                                                        Used 104643
+                                                    </p>
+                                                    <p><a href="#forexautobot"
+                                                            class="waves-effect waves-light btn modal-trigger">Buy
+                                                            Software</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col s12 m12">
+                                    <div class="card hoverable animate fadeLeft">
+                                        <div class="card-image gradient-45deg-light-blue-cyan waves-effect">
+                                            <div class="col-12 card-title"
+                                                style="color: white; padding: 10px; margin-bottom:20px; background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important; background-color: #00370c; margin-left: 0px;  font-weight: bold;">
+                                                <span style="padding-left:10px;">EDX AUTO TRADE BOT v10.5</span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col s12 m4 l2 text-center centerla">
+                                                    <center><img
+                                                            src="../roboticsoftwares/index/secured/images/market/trading bot 4.jpg"
+                                                            style="width: 150px!important; height: 150px!important;"
+                                                            alt="" class=""></center>
+                                                </div>
+                                                <div class="col s12 m4 l8 centerla">
+                                                    <p class="white-text">
+                                                        EDX AUTO TRADE BOT v10.5
+                                                    </p>
+                                                    <p class="white-text" style="color: #6c757d !important">
+                                                        Features Include:
+                                                    </p>
+                                                    <p class="white-text">
+                                                        20 Daily Trades | 75% Winning | 100% Automated Bot Trading
+                                                    </p>
+                                                    <p class="white-text">
+                                                        Min purchase <span style="color: #007bff">$500</span> Max
+                                                        purchase <span style="color: #007bff">$50,000</span>
+                                                    </p>
+                                                </div>
+                                                <div class="col s12 m4 l2 text-center">
+                                                    <h5 class="white-text" style="">
+                                                        $10,759.99
+                                                    </h5>
+                                                    <p style="color: orange;">
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                    </p>
+                                                    <p class="white-text" style="margin-top: -10px">
+                                                        Used 266543
+                                                    </p>
+                                                    <p><a href="#EDXautobot"
+                                                            class="waves-effect waves-light btn modal-trigger">Buy
+                                                            Software</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col s12 m12">
+                                    <div class="card hoverable animate fadeLeft">
+                                        <div class="card-image gradient-45deg-light-blue-cyan waves-effect">
+                                            <div class="col-12 card-title"
+                                                style="color: white; padding: 10px; margin-bottom:20px; background: linear-gradient(45deg, #528bc9 0%, #54ceff 100%) !important; background-color: #00370c; margin-left: 0px;  font-weight: bold;">
+                                                <span style="padding-left:10px;">ETH-USD Auto TRADE BOT V20.1</span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col s12 m4 l2 text-center centerla">
+                                                    <center><img
+                                                            src="../roboticsoftwares/index/secured/images/market/trading bot 5.jpg"
+                                                            style="width: 150px!important; height: 150px!important;"
+                                                            alt="" class=""></center>
+                                                </div>
+                                                <div class="col s12 m4 l8 centerla">
+                                                    <p class="white-text">
+                                                        ETH-USD Auto TRADE BOT V20.1
+                                                    </p>
+                                                    <p class="white-text" style="color: #6c757d !important">
+                                                        Features Include:
+                                                    </p>
+                                                    <p class="white-text">
+                                                        45 Daily Trades | 75% Winning | 100% Automated Bot Trading
+                                                    </p>
+                                                    <p class="white-text">
+                                                        Min purchase <span style="color: #007bff">$500</span> Max
+                                                        purchase <span style="color: #007bff">$50,000</span>
+                                                    </p>
+                                                </div>
+                                                <div class="col s12 m4 l2 text-center">
+                                                    <h5 class="white-text" style="">
+                                                        $15,559.99
+                                                    </h5>
+                                                    <p style="color: orange;">
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                        <i style="font-size: 16px;" class="material-icons">star</i>
+                                                    </p>
+                                                    <p class="white-text" style="margin-top: -10px">
+                                                        Used 178543
+                                                    </p>
+                                                    <p><a href="#EDXautobot2"
+                                                            class="waves-effect waves-light btn modal-trigger">Buy
+                                                            Software</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- Efx robot software Modals  -->
+                                <div id="efxsoftware" class="modal" style="background: #1d2330">
+                                    <div class="modal-content">
+                                        <h5 class="white-text">EXC Robotic software v9.8</h5>
+                                        <div class="divider"></div>
+                                        <div class="row">
+                                            <div class="col s12">
+                                                <br>
+                                                <h6 for="icon_prefix"
+                                                    style="font-weight: 900!important; color: #f5f5f5!important">
+                                                    Purchase Amount (USD)</h6>
+                                                <form action="process_products/index.html" method="POST">
+                                                    <div class="input-field"><i
+                                                            class="material-icons prefix">attach_money</i>
+                                                        <input id="icon_prefix" type="text" disabled required
+                                                            value="2460" class="validate white-text">
+                                                    </div>
+                                                    <div class="input-field col s12 ">
+                                                        <select required name="payment_method">
+                                                            <option value="" disabled selected>Choose your payment
+                                                                method</option>
+                                                        </select>
+                                                        <label>Select Payment Method</label>
+                                                    </div>
+                                                    <input type="hidden" required name="depositamount" value="2460">
+                                                    <input type="hidden" required name="product"
+                                                        value="EXC Robotic software v9.8">
+                                                    <input type="hidden" required name="category"
+                                                        value="Robotic Softwares">
+
+                                                    <p><button type="submit" name="submit_buy"
+                                                            class="waves-effect waves-light btn">Confirm
+                                                            Purchase</button></p>
+                                                </form>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="modal-close btn-flat"
+                                            style="padding:0px 7px; font-weight: bold; font-size:15px;"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                                <!-- End of Efx robot software Modals  -->
+
+                                <!-- Morgan auto bot software Modals  -->
+                                <div id="morganautobot" class="modal" style="background: #1d2330">
+                                    <div class="modal-content">
+                                        <h5 class="white-text">JNT Auto trade bot V7.5</h5>
+                                        <div class="divider"></div>
+                                        <div class="row">
+                                            <div class="col s12">
+                                                <br>
+                                                <h6 for="icon_prefix"
+                                                    style="font-weight: 900!important; color: #f5f5f5!important">
+                                                    Purchase Amount (USD)</h6>
+                                                <form action="process_products/index.html" method="POST">
+                                                    <div class="input-field"><i
+                                                            class="material-icons prefix">attach_money</i>
+                                                        <input id="icon_prefix" type="text" disabled required
+                                                            value="4600" class="validate white-text">
+                                                    </div>
+                                                    <div class="input-field col s12 ">
+                                                        <select required name="payment_method">
+                                                            <option value="" disabled selected>Choose your payment
+                                                                method</option>
+                                                        </select>
+                                                        <label>Select Payment Method</label>
+                                                    </div>
+                                                    <input type="hidden" required name="depositamount" value="4600">
+                                                    <input type="hidden" required name="product"
+                                                        value="JNT Auto trade bot V7.5">
+                                                    <input type="hidden" required name="category"
+                                                        value="Robotic Softwares">
+
+                                                    <p><button type="submit" name="submit_buy"
+                                                            class="waves-effect waves-light btn">Confirm
+                                                            Purchase</button></p>
+                                                </form>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="modal-close btn-flat"
+                                            style="padding:0px 7px; font-weight: bold; font-size:15px;"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                                <!-- End of Morgan auto bot software Modals  -->
+
+                                <!-- Forex Market Sentiment Modals   -->
+                                <div id="forexautobot" class="modal" style="background: #1d2330">
+                                    <div class="modal-content">
+                                        <h5 class="white-text">BTC-USD Auto Trade bot V12.6
+                                        </h5>
+                                        <div class="divider"></div>
+                                        <div class="row">
+                                            <div class="col s12">
+                                                <br>
+                                                <h6 for="icon_prefix"
+                                                    style="font-weight: 900!important; color: #f5f5f5!important">
+                                                    Purchase Amount (USD)</h6>
+                                                <form action="process_products/index.html" method="POST">
+                                                    <div class="input-field"><i
+                                                            class="material-icons prefix">attach_money</i>
+                                                        <input id="icon_prefix" type="text" disabled required
+                                                            value="7960" class="validate white-text">
+                                                    </div>
+                                                    <div class="input-field col s12 ">
+                                                        <select required name="payment_method">
+                                                            <option value="" disabled selected>Choose your payment
+                                                                method</option>
+                                                        </select>
+                                                        <label>Select Payment Method</label>
+                                                    </div>
+                                                    <input type="hidden" required name="depositamount" value="7960">
+                                                    <input type="hidden" required name="product"
+                                                        value="BTC-USD Auto Trade bot V12.6">
+                                                    <input type="hidden" required name="category"
+                                                        value="Robotic Softwares">
+
+                                                    <p><button type="submit" name="submit_buy"
+                                                            class="waves-effect waves-light btn">Confirm
+                                                            Purchase</button></p>
+                                                </form>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="modal-close btn-flat"
+                                            style="padding:0px 7px; font-weight: bold; font-size:15px;"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                                <!-- End of Forex Market Sentiment Modals -->
+
+                                <!-- EDX autotrade bot software Modals   -->
+                                <div id="EDXautobot" class="modal" style="background: #1d2330">
+                                    <div class="modal-content">
+                                        <h5 class="white-text">EDX Autotrade bot v10.5 software</h5>
+                                        <div class="divider"></div>
+                                        <div class="row">
+                                            <div class="col s12">
+                                                <br>
+                                                <h6 for="icon_prefix"
+                                                    style="font-weight: 900!important; color: #f5f5f5!important">
+                                                    Purchase Amount (USD)</h6>
+                                                <form action="process_products/index.html" method="POST">
+                                                    <div class="input-field"><i
+                                                            class="material-icons prefix">attach_money</i>
+                                                        <input id="icon_prefix" type="text" disabled required
+                                                            value="10760" class="validate white-text">
+                                                    </div>
+                                                    <div class="input-field col s12 ">
+                                                        <select required name="payment_method">
+                                                            <option value="" disabled selected>Choose your payment
+                                                                method</option>
+                                                        </select>
+                                                        <label>Select Payment Method</label>
+                                                    </div>
+                                                    <input type="hidden" required name="depositamount" value="10760">
+                                                    <input type="hidden" required name="product"
+                                                        value="EDX Autotrade bot v10.5 software">
+                                                    <input type="hidden" required name="category"
+                                                        value="Robotic Softwares">
+
+                                                    <p><button type="submit" name="submit_buy"
+                                                            class="waves-effect waves-light btn">Confirm
+                                                            Purchase</button></p>
+                                                </form>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="modal-close btn-flat"
+                                            style="padding:0px 7px; font-weight: bold; font-size:15px;"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                                <!-- End of EDX autotrade bot software Modals  -->
+
+                                <!-- EDX autotrade bot  V12.8 software Modals -->
+                                <div id="EDXautobot2" class="modal" style="background: #1d2330">
+                                    <div class="modal-content">
+                                        <h5 class="white-text">ETH-USD Auto TRADE BOT V20.1</h5>
+                                        <div class="divider"></div>
+                                        <div class="row">
+                                            <div class="col s12">
+                                                <br>
+                                                <h6 for="icon_prefix"
+                                                    style="font-weight: 900!important; color: #f5f5f5!important">
+                                                    Purchase Amount (USD)</h6>
+                                                <form action="process_products/index.html" method="POST">
+                                                    <div class="input-field"><i
+                                                            class="material-icons prefix">attach_money</i>
+                                                        <input id="icon_prefix" type="text" disabled required
+                                                            value="15560" class="validate white-text">
+                                                    </div>
+                                                    <div class="input-field col s12 ">
+                                                        <select required name="payment_method">
+                                                            <option value="" disabled selected>Choose your payment
+                                                                method</option>
+                                                        </select>
+                                                        <label>Select Payment Method</label>
+                                                    </div>
+                                                    <input type="hidden" required name="depositamount" value="15560">
+                                                    <input type="hidden" required name="product"
+                                                        value="ETH-USD Auto TRADE BOT V20.1">
+                                                    <input type="hidden" required name="category"
+                                                        value="Robotic Softwares">
+
+                                                    <p><button type="submit" name="submit_buy"
+                                                            class="waves-effect waves-light btn">Confirm
+                                                            Purchase</button></p>
+                                                </form>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="modal-close btn-flat"
+                                            style="padding:0px 7px; font-weight: bold; font-size:15px;"
+                                            data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                                <!-- End of Defimarket Ultimate Signal Modals -->
+
+
+                            </div>
+                        </div>
+
+                        <!-- plans crypto -->
+
+                        <div
+                            style="height:560px; background-color: #1D2330; overflow:hidden; box-sizing: border-box; border: 1px solid #282E3B; border-radius: 4px; text-align: right; line-height:14px; font-size: 12px; box-sizing:content-box; font-feature-settings: normal; text-size-adjust: 100%; box-shadow: inset 0 -20px 0 0 #262B38;padding:1px;padding: 0px; margin: 0px;">
+                            <div style="height:540px;padding:0px;margin:0px;"><iframe
+                                    src="https://widget.coinlib.io/widget?type=chart&amp;theme=dark&amp;coin_id=859&amp;pref_coin_id=1505"
+                                    width="100%" height="536" scrolling="auto" marginwidth="0" marginheight="0"
+                                    frameborder="0" border="0"
+                                    style="border:0;margin:0;padding:0;line-height:14px;box-sizing:content-box;"></iframe>
+                            </div>
+                            <div
+                                style="color: #626B7F; line-height: 14px; font-weight: 400; font-size: 11px; box-sizing:content-box; margin: 3px 6px 10px 0px; font-family: Verdana, Tahoma, Arial, sans-serif;">
+                                powered by&nbsp;<a href="https://coinlib.io/" target="_blank"
+                                    style="font-weight: 500; color: #626B7F; font-size: 11px; text-decoration:none;">Coinlib</a>
+                            </div>
+                        </div>
+
+
+
+
+
+                    </div>
+            </div>
+            </section>
+        </div>
+
+
+        <!-- referral -->
+    </div>
+
+
+
+
+
+
+
+    </div>
+    <!-- END: Page Main-->
+
+
+    <!-- BEGIN: Footer-->
+
+    <footer style="background: #01123c !important;"
+        class="page-footer footer footer-static footer-dark gradient-45deg-indigo-purple gradient-shadow navbar-border navbar-shadow">
+        <div class="footer-copyright">
+            <div class="container" style="text-align: center;"><span>&copy; 2025 <a href="#"
+                        target="_blank">Bitboldx</a> All rights reserved.</span></div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- END: Footer-->
+    <!-- BEGIN VENDOR JS-->
+    <script src="../roboticsoftwares/index/secured/app-assets/js/vendors.min.js"></script>
+    <!-- BEGIN VENDOR JS-->
+    <!-- BEGIN PAGE VENDOR JS-->
+    <script src="../roboticsoftwares/index/secured/app-assets/vendors/noUiSlider/nouislider.js"></script>
+    <!-- END PAGE VENDOR JS-->
+    <!-- BEGIN THEME  JS-->
+    <script src="../roboticsoftwares/index/secured/app-assets/js/plugins.min.js"></script>
+    <script src="../roboticsoftwares/index/secured/app-assets/js/search.min.js"></script>
+    <script src="../roboticsoftwares/index/secured/app-assets/js/custom/custom-script.min.js"></script>
+    <script src="../roboticsoftwares/index/secured/app-assets/js/scripts/customizer.min.js"></script>
+    <!-- END THEME  JS-->
+    <!-- BEGIN PAGE LEVEL JS-->
+    <script src="../roboticsoftwares/index/secured/app-assets/js/scripts/form-elements.min.js"></script>
+    <script src="sweetalert2/dist/sweetalert2.min.js"></script>
+    <!-- END PAGE LEVEL JS-->
+
+
+    <script>
+        $(document).ready(function () {
+
+            $('.modal').modal();
+            // $('.modal').modal('open');
+        });
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+        });
+
+    </script>
+
+
+    <!-- SPINNER CSS -->
+    <style>
+        .spinner-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.938);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #ffffff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</body>
+
+
+
+<!--   -->
+
+</html>
