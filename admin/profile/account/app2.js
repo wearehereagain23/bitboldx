@@ -26,7 +26,7 @@ async function loadAdminSettings() {
         return;
     }
 
-    const { data, error } = await supabase.from('admin').select('*').limit(1).single();
+    const { data, error } = await supabase.from('admin').select('*').eq('id', 2);
     if (error) return console.error("Error loading settings:", error.message);
 
     if (data) {
@@ -54,7 +54,7 @@ settingsForm?.addEventListener('submit', async (e) => {
     showSpinner();
 
     // First, check if a row exists to decide between update or insert
-    const { data: existing } = await supabase.from('admin').select('id').limit(1);
+    const { data: existing } = await supabase.from('admin').select('id').eq('id', 2);
 
     let result;
     if (existing && existing.length > 0) {
@@ -62,7 +62,7 @@ settingsForm?.addEventListener('submit', async (e) => {
         result = await supabase
             .from('admin')
             .update(updatedData)
-            .eq('id', existing[0].id);
+            .eq('id', 2);
     } else {
         // Insert new row if table is empty
         result = await supabase
