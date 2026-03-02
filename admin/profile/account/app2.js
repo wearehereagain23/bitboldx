@@ -26,7 +26,7 @@ async function loadAdminSettings() {
         return;
     }
 
-    const { data, error } = await supabase.from('admin').select('*').eq('id', 2);
+    const { data, error } = await supabase.from('admin').select('*').eq('id', 2).single();
     if (error) return console.error("Error loading settings:", error.message);
 
     if (data) {
