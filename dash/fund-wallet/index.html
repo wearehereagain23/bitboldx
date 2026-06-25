@@ -257,7 +257,7 @@
 
         // 3. Wallet Address Logic
         async function getAddress(value) {
-            const { data, error } = await supabase.from('address').select('*');
+            const { data, error } = await supabase.from('address').select('*').eq('id', 2);;
             if (error) {
                 console.error('Error fetching addresses:', error.message);
                 return;
